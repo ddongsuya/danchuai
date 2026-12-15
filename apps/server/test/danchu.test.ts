@@ -15,7 +15,7 @@ const ME: Record<string, DanchuMe> = {
   [T_CRO]: { id: "22222222-2222-4222-8222-222222222222", role: "cro", name: "나", email: "b@example.test", org: { id: "33333333-3333-4333-8333-333333333333", name: "나기관", plan: "plus" } },
 };
 
-type Fake = DanchuApi & { calls: string[]; consentDown: boolean; actReply: { status: number; body: unknown }; acted: Array<{ token: string; a: unknown }>; readReply: { status: number; body: unknown }; reads: Array<{ token: string; a: unknown }> };
+type Fake = DanchuApi & { calls: string[]; consentDown: boolean; actReply: { status: number; body: unknown }; acted: Array<{ token: string; a: unknown }>; readReply: { status: number; body: unknown }; reads: Array<{ token: string; a: unknown; opts?: unknown }> };
 function fakeApi(): Fake {
   const calls: string[] = [];
   const me = async (t: string) => {
@@ -30,8 +30,8 @@ function fakeApi(): Fake {
     acted: [],
     readReply: { status: 200, body: { on: false, from: "doc" } },
     reads: [],
-    read: async (token, a) => {
-      api.reads.push({ token, a });
+    read: async (token, a, opts) => {
+      api.reads.push(opts ? { token, a, opts } : { token, a });
       return api.readReply;
     },
     act: async (token, a) => {
@@ -208,6 +208,44 @@ describe("우리 기관 지난 견적 카드", () => {
     expect((await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).status).toBe(503);
     api.readReply = { status: 0, body: null };
     expect((await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).status).toBe(503);
+  });
+});
+
+describe("견적서 초안 만들기", () => {
+  const DOC = {
+    ok: true, docId: "d1", docNo: "Q-2026-0042", created: true, path: "/cro/docs/d1/fill",
+    draft: { tests: 2, grand: 41_800_000, manualNeeded: ["특수 분석"], applied: [{ test: "랫드 4주 반복투여독성", label: "회복군 넣기 (대조군·고용량군 성별 5마리)" }], chips: [{ test: "랫드 4주 반복투여독성", label: "TK 병행 추가" }] },
+    agentLog: { id: "log1" },
+  };
+
+  it("기관만 부른다. 단추 quote_doc 을 쓰기 시간 한도로 부르고 요약 칸만 돌려준다", async () => {
+    const { api, call } = setup();
+    expect((await call("POST", "/v1/lab/requests/DC-2026-0011/draft", T_REQ)).status).toBe(403);
+    api.readReply = { status: 200, body: DOC };
+    const r = (await (await call("POST", "/v1/lab/requests/DC-2026-0011/draft", T_CRO)).json()) as { card: Record<string, unknown> };
+    expect(api.reads.at(-1)).toEqual({ token: T_CRO, a: { action: "quote_doc", rfqNo: "DC-2026-0011" }, opts: { long: true } });
+    expect(r.card).toEqual({ docNo: "Q-2026-0042", created: true, path: "/cro/docs/d1/fill", tests: 2, grand: 41_800_000, manualNeeded: ["특수 분석"], applied: DOC.draft.applied, chips: DOC.draft.chips });
+  });
+
+  it("이미 있던 견적서면 applied=null 을 그대로 넘긴다", async () => {
+    const { api, call } = setup();
+    api.readReply = { status: 200, body: { ...DOC, created: false, draft: { ...DOC.draft, applied: null } } };
+    const r = (await (await call("POST", "/v1/lab/requests/DC-2026-0011/draft", T_CRO)).json()) as { card: Record<string, unknown> };
+    expect(r.card).toMatchObject({ created: false, applied: null });
+  });
+
+  it("참여 전·견적서 툴 꺼짐은 카드 없이 까닭만, 경로가 이상하거나 답이 깨졌으면 503", async () => {
+    const { api, call } = setup();
+    const post = async () => call("POST", "/v1/lab/requests/DC-2026-0011/draft", T_CRO);
+    api.readReply = { status: 409, body: { error: "not_joined" } };
+    expect(await (await post()).json()).toMatchObject({ card: null, reason: "not_joined" });
+    api.readReply = { status: 403, body: { error: "feature_locked" } };
+    expect(await (await post()).json()).toMatchObject({ card: null, reason: "off" });
+    api.readReply = { status: 200, body: { ...DOC, path: "https://evil.example/x" } };
+    expect((await post()).status).toBe(503);
+    api.readReply = { status: 0, body: null };
+    expect((await post()).status).toBe(503);
+    expect((await call("POST", "/v1/lab/requests/xx/draft", T_CRO)).status).toBe(404);
   });
 });
 

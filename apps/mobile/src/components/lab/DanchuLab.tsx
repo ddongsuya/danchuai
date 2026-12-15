@@ -1,11 +1,12 @@
 // 기관: 단추에서 받은 요청 한 건의 진행 (연동 2단계, 읽기만). 선정 전에는 의뢰자 회사 대신 단추가 준 표시만.
 // 참여·견적 제출은 연동 4단계에서 승인 카드로 연다. 지금은 단추에서 한다.
-// 아래에 이 기관의 비슷한 지난 견적 카드를 붙인다(단추 quote_memory, 읽기).
+// 아래에 견적서 초안 만들기(단추 quote_doc, 의뢰자에게 보이지 않는 기관 안 기록)와 이 기관의 비슷한 지난 견적 카드(단추 quote_memory, 읽기)를 붙인다.
 import { ArrowClockwise, ArrowSquareOut, Check, CircleDashed, HourglassMedium, WarningCircle } from 'phosphor-react-native';
 import { useCallback, type ReactNode } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { ChatShell } from '@/components/chat/ChatShell';
+import { QuoteDraft } from '@/components/lab/QuoteDraftCard';
 import { QuoteMemory } from '@/components/lab/QuoteMemoryCard';
 import { Button } from '@/components/ui/Button';
 import { Txt } from '@/components/ui/Txt';
@@ -39,11 +40,11 @@ export function DanchuLab({ no }: { no: string }) {
     );
   }
 
-  return <DanchuLabView it={state.data} memory={<QuoteMemory no={state.data.no} />} />;
+  return <DanchuLabView it={state.data} draft={<QuoteDraft no={state.data.no} />} memory={<QuoteMemory no={state.data.no} />} />;
 }
 
-/** 받은 요청 한 건 화면. memory 자리에 지난 견적 카드가 들어간다(예시 화면은 예시 카드를 넣는다) */
-export function DanchuLabView({ it, memory, top }: { it: DanchuLabItem; memory: ReactNode; top?: ReactNode }) {
+/** 받은 요청 한 건 화면. draft 자리에 견적서 초안, memory 자리에 지난 견적 카드가 들어간다(예시 화면은 예시를 넣는다) */
+export function DanchuLabView({ it, memory, top, draft }: { it: DanchuLabItem; memory: ReactNode; top?: ReactNode; draft?: ReactNode }) {
   return (
     <ChatShell
       title={it.title}
@@ -92,6 +93,7 @@ export function DanchuLabView({ it, memory, top }: { it: DanchuLabItem; memory: 
         ))}
       </View>
 
+      {draft}
       {memory}
     </ChatShell>
   );

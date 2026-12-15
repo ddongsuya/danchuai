@@ -2,6 +2,7 @@
 import type { QuoteLine, RequestSheet } from '@danchuai/core';
 
 import { call } from './agentClient';
+import type { DraftReply } from './quoteDraft';
 import type { MemoryReply } from './quoteMemory';
 
 export type RecipientStatus = 'received' | 'viewed' | 'replied' | 'declined' | 'selected' | 'not_selected';
@@ -131,6 +132,8 @@ export const fetchDanchuLabInbox = () => call<{ items: DanchuLabItem[] }>('cro',
 export const fetchDanchuLabRequest = (no: string) => call<{ item: DanchuLabItem }>('cro', `/v1/lab/requests/${id(no)}`).then((r) => r.item);
 /** 이 요청과 비슷한 우리 기관 지난 견적(읽기). 카드가 없으면 card: null */
 export const fetchDanchuLabMemory = (no: string) => call<MemoryReply>('cro', `/v1/lab/requests/${id(no)}/memory`);
+/** 견적서 초안 만들기. 의뢰자에게 보이지 않는 단추 기관 안 기록이고, 이미 있으면 그것을 연다 */
+export const makeDanchuLabDraft = (no: string) => call<DraftReply>('cro', `/v1/lab/requests/${id(no)}/draft`, {});
 
 export const fetchLabs = () => call<{ labs: Lab[] }>('requester', '/v1/labs').then((r) => r.labs);
 export const fetchRequests = () => call<{ items: RequesterListItem[] }>('requester', '/v1/requests').then((r) => r.items);
