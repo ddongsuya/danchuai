@@ -1,10 +1,12 @@
 // 기관: 단추에서 받은 요청 한 건의 진행 (연동 2단계, 읽기만). 선정 전에는 의뢰자 회사 대신 단추가 준 표시만.
 // 참여·견적 제출은 연동 4단계에서 승인 카드로 연다. 지금은 단추에서 한다.
+// 아래에 이 기관의 비슷한 지난 견적 카드를 붙인다(단추 quote_memory, 읽기).
 import { ArrowClockwise, ArrowSquareOut, Check, CircleDashed, HourglassMedium, WarningCircle } from 'phosphor-react-native';
 import { useCallback } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { ChatShell } from '@/components/chat/ChatShell';
+import { QuoteMemory } from '@/components/lab/QuoteMemoryCard';
 import { Button } from '@/components/ui/Button';
 import { Txt } from '@/components/ui/Txt';
 import { fonts, radius, space, tokens } from '@/constants/theme';
@@ -84,6 +86,8 @@ export function DanchuLab({ no }: { no: string }) {
           </View>
         ))}
       </View>
+
+      <QuoteMemory no={it.no} />
     </ChatShell>
   );
 }
