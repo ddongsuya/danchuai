@@ -69,6 +69,8 @@ function Gate() {
       </Stack.Protected>
       {/* "/"는 항상 열고, 들어온 뒤 상태에 맞는 화면으로 보낸다(app/index.tsx). */}
       <Stack.Screen name="index" />
+      {/* 예시 화면(지어낸 값). 미리보기 빌드에서만 열고 실제 서비스에서는 화면 안에서 닫는다 */}
+      <Stack.Screen name="preview" />
       <Stack.Protected guard={inApp}>
         <Stack.Screen name="lab" />
         <Stack.Screen name="requester" />
