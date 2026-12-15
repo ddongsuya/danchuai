@@ -10,6 +10,7 @@ import { RFQ_NO, type DanchuApi, type DanchuError } from "./danchu";
 import type { MarketRepo, RequesterListItem } from "./db/market";
 import { randomUUID } from "node:crypto";
 import { checkAction } from "./danchuActions";
+import { memoryCard } from "./danchuMemory";
 import { sha256 } from "./hash";
 import type { OutboundRepo } from "./repo";
 
@@ -125,6 +126,26 @@ export function danchuMarketRoutes(deps: { api: DanchuApi; market?: MarketRepo }
     const r = await deps.api.croDetail(token(c.req.header("authorization")), no);
     if (!r.ok) return c.json({ error: r.error }, STATUS[r.error]);
     return c.json({ source: "danchu", item: r.data });
+  });
+
+  // 우리 기관 지난 견적 카드. 단추 quote_memory(읽기)를 부르고 카드 칸만 돌려준다. AI는 부르지 않는다
+  app.get("/lab/requests/:no/memory", async (c) => {
+    const s = c.get("session");
+    if (s.role !== "cro") return c.json({ error: "forbidden" }, 403);
+    const no = c.req.param("no");
+    if (!RFQ_NO.test(no)) return c.json({ error: "not_found" }, 404);
+    const r = await deps.api.read(token(c.req.header("authorization")), { action: "quote_memory", rfqNo: no });
+    const err = (r.body as { error?: unknown } | null)?.error;
+    if (r.status === 409 && err === "not_joined") return c.json({ source: "danchu", card: null, reason: "not_joined" });
+    // 견적서 툴을 쓰지 않는 기관(요금제)은 카드 없이 둔다
+    if (r.status === 403 && err !== "unauthorized") return c.json({ source: "danchu", card: null, reason: "off" });
+    if (r.status === 401) return c.json({ error: "unauthorized" }, 401);
+    if (r.status === 404) return c.json({ error: "not_found" }, 404);
+    if (r.status === 429) return c.json({ error: "rate_limited" }, 429);
+    if (r.status !== 200) return c.json({ error: "unavailable" }, 503);
+    const card = memoryCard(r.body);
+    if (!card) return c.json({ error: "unavailable" }, 503);
+    return c.json({ source: "danchu", ...card });
   });
 
   // 받는 기관 고르기·선정은 단추 규칙(단추가 기관에 보냄, 비교표 연 뒤 선정)으로 바뀐다. 선정은 5단계에서 단추 입구로 연다.

@@ -15,7 +15,7 @@ const ME: Record<string, DanchuMe> = {
   [T_CRO]: { id: "22222222-2222-4222-8222-222222222222", role: "cro", name: "나", email: "b@example.test", org: { id: "33333333-3333-4333-8333-333333333333", name: "나기관", plan: "plus" } },
 };
 
-type Fake = DanchuApi & { calls: string[]; consentDown: boolean; actReply: { status: number; body: unknown }; acted: Array<{ token: string; a: unknown }> };
+type Fake = DanchuApi & { calls: string[]; consentDown: boolean; actReply: { status: number; body: unknown }; acted: Array<{ token: string; a: unknown }>; readReply: { status: number; body: unknown }; reads: Array<{ token: string; a: unknown }> };
 function fakeApi(): Fake {
   const calls: string[] = [];
   const me = async (t: string) => {
@@ -28,6 +28,12 @@ function fakeApi(): Fake {
     consentDown: false,
     actReply: { status: 200, body: { rfqNo: "DC-2026-0011", started: true } },
     acted: [],
+    readReply: { status: 200, body: { on: false, from: "doc" } },
+    reads: [],
+    read: async (token, a) => {
+      api.reads.push({ token, a });
+      return api.readReply;
+    },
     act: async (token, a) => {
       api.acted.push({ token, a });
       return api.actReply;
@@ -148,6 +154,60 @@ describe("단추에서 읽기", () => {
   it("받는 기관 고르기는 없어졌다(단추가 보냄)", async () => {
     const { call } = setup();
     expect((await call("GET", "/v1/labs", T_REQ)).status).toBe(410);
+  });
+});
+
+describe("우리 기관 지난 견적 카드", () => {
+  const MEM = {
+    on: true,
+    records: 7,
+    from: "request",
+    tests: [
+      {
+        itemKey: "rpt-4w",
+        item: "4주 반복투여 독성",
+        records: 7,
+        quotes: [
+          { label: "A사 4주", quotedOn: "2026-10-02", source: "upload", old: false, same: "item", test: { itemKey: "rpt-4w", extras: [{ label: "TK", amount: 8_400_000 }] } },
+          { label: "B사 4주", quotedOn: "2025-08-11", source: "danchu", old: true, same: "item", test: {} },
+        ],
+        counts: [{ kind: "eval", name: "TK", used: 2, of: 2, amount: 8_400_000 }],
+      },
+      { itemKey: "x", item: "특수 분석", records: 7, quotes: [], counts: [] },
+    ],
+  };
+
+  it("기관만 본다. 단추 quote_memory 를 읽기로 부르고 카드 칸만 돌려준다", async () => {
+    const { api, call } = setup();
+    expect((await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_REQ)).status).toBe(403);
+    api.readReply = { status: 200, body: MEM };
+    const r = (await (await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).json()) as { card: { from: string; records: number; tests: Array<{ item: string; quotes: Array<Record<string, unknown>> }> } };
+    expect(api.reads.at(-1)).toEqual({ token: T_CRO, a: { action: "quote_memory", rfqNo: "DC-2026-0011" } });
+    expect(r.card).toMatchObject({ from: "request", records: 7 });
+    // 비슷한 견적이 없는 시험은 빼고, 견적 속 시험 전체(test)는 넘기지 않는다
+    expect(r.card.tests.map((t) => t.item)).toEqual(["4주 반복투여 독성"]);
+    expect(r.card.tests[0]!.quotes[0]).toEqual({ label: "A사 4주", quotedOn: "2026-10-02", old: false, same: "item" });
+  });
+
+  it("꺼 둠·기록 부족·참여 전이면 카드 없이 까닭만", async () => {
+    const { api, call } = setup();
+    const get = async () => (await (await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).json()) as Record<string, unknown>;
+    api.readReply = { status: 200, body: { on: false, from: "doc" } };
+    expect(await get()).toMatchObject({ card: null, reason: "off" });
+    api.readReply = { status: 200, body: { ...MEM, tests: [MEM.tests[1]] } };
+    expect(await get()).toMatchObject({ card: null, reason: "few" });
+    api.readReply = { status: 409, body: { error: "not_joined" } };
+    expect(await get()).toMatchObject({ card: null, reason: "not_joined" });
+  });
+
+  it("번호 형식이 아니면 부르지 않고, 단추 답이 깨졌으면 503", async () => {
+    const { api, call } = setup();
+    expect((await call("GET", "/v1/lab/requests/xx/memory", T_CRO)).status).toBe(404);
+    expect(api.reads).toEqual([]);
+    api.readReply = { status: 200, body: { on: true, tests: "?" } };
+    expect((await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).status).toBe(503);
+    api.readReply = { status: 0, body: null };
+    expect((await call("GET", "/v1/lab/requests/DC-2026-0011/memory", T_CRO)).status).toBe(503);
   });
 });
 

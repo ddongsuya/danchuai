@@ -60,6 +60,8 @@ export interface DanchuApi {
   recordConsent(token: string, version: string): Promise<DanchuResult<{ version: string }>>;
   /** 승인된 동작 실행(연동 4·5단계). 응답 상태와 본문을 그대로. 연결 실패·시간 초과는 status 0 */
   act(token: string, a: { action: string; rfqNo: string | null; body: Record<string, unknown> }): Promise<{ status: number; body: unknown }>;
+  /** 읽기 동작(단추 /api/agent/act, level read). 사람 승인 없이 바로 읽는다. 연결 실패·시간 초과는 status 0 */
+  read(token: string, a: { action: string; rfqNo: string | null }): Promise<{ status: number; body: unknown }>;
 }
 
 const ERRORS: DanchuError[] = ["unauthorized", "forbidden", "org_not_ready", "not_found", "rate_limited", "unavailable"];
@@ -110,6 +112,19 @@ export function danchuApi(base: string, fetchImpl: typeof fetch = fetch, timeout
           headers: { authorization: `Bearer ${t}`, accept: "application/json", "content-type": "application/json" },
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(actTimeoutMs),
+        });
+        return { status: res.status, body: await res.json().catch(() => null) };
+      } catch {
+        return { status: 0, body: null };
+      }
+    },
+    read: async (t, a) => {
+      try {
+        const res = await fetchImpl(`${base}/api/agent/act`, {
+          method: "POST",
+          headers: { authorization: `Bearer ${t}`, accept: "application/json", "content-type": "application/json" },
+          body: JSON.stringify({ action: a.action, ...(a.rfqNo ? { rfqNo: a.rfqNo } : {}), body: {} }),
+          signal: AbortSignal.timeout(timeoutMs),
         });
         return { status: res.status, body: await res.json().catch(() => null) };
       } catch {
