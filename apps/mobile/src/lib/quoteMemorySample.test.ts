@@ -28,3 +28,13 @@ describe('지난 견적 카드 예시 화면', () => {
     expect(SAMPLE_STATES.filter((s) => s.key !== 'card').every((s) => !!s.note)).toBe(true);
   });
 });
+
+describe('견적서 초안 예시', () => {
+  it('지어낸 값만, 금액은 원 단위 정수, 경로는 견적서 모양', async () => {
+    const { SAMPLE_DRAFT, sampleDraft } = await import('./quoteMemorySample');
+    expect(SAMPLE_DRAFT.path).toMatch(/^\/cro\/docs\/[A-Za-z0-9-]+\/fill$/);
+    expect(Number.isInteger(SAMPLE_DRAFT.grand)).toBe(true);
+    expect(SAMPLE_DRAFT.applied?.length).toBeGreaterThan(0);
+    expect((await sampleDraft()).card).toBe(SAMPLE_DRAFT);
+  });
+});

@@ -1,5 +1,6 @@
 // 지난 견적 카드 예시 화면(/preview/quote-memory)에 쓰는 지어낸 값. 실제 기관·의뢰자 정보는 넣지 않는다.
 import type { DanchuLabItem } from './marketClient';
+import type { DraftCardData, DraftReply } from './quoteDraft';
 import type { MemoryCardData } from './quoteMemory';
 
 /** 예시 화면은 개발 중이거나 Vercel 미리보기 빌드에서만 연다. 실제 서비스(production)에서는 숨긴다 */
@@ -64,3 +65,21 @@ export const SAMPLE_CARD: MemoryCardData = {
     },
   ],
 };
+
+/** 견적서 초안 예시. 기본 포함 규칙 2개가 들어가고, 특수 분석 한 줄은 금액을 넣어야 하는 모습 */
+export const SAMPLE_DRAFT: DraftCardData = {
+  docNo: 'Q-2026-0001',
+  created: true,
+  path: '/cro/docs/sample/fill',
+  tests: 3,
+  grand: 61_490_000,
+  manualNeeded: ['예시 특수 분석'],
+  applied: [
+    { test: '랫드 4주 반복투여독성', label: '회복군 넣기 (대조군·고용량군 성별 5마리)' },
+    { test: '랫드 4주 반복투여독성', label: '조제물 분석 1,800,000원 넣기' },
+  ],
+  chips: [{ test: '랫드 4주 반복투여독성', label: 'TK 병행 추가' }],
+};
+
+/** 예시 화면에서 "견적서 초안 만들기"를 누르면 단추를 부르지 않고 예시를 준다 */
+export const sampleDraft = (): Promise<DraftReply> => new Promise((ok) => setTimeout(() => ok({ source: 'danchu', card: SAMPLE_DRAFT }), 500));

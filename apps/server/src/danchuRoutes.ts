@@ -11,6 +11,7 @@ import type { MarketRepo, RequesterListItem } from "./db/market";
 import { randomUUID } from "node:crypto";
 import { checkAction } from "./danchuActions";
 import { memoryCard } from "./danchuMemory";
+import { draftCard } from "./danchuDraft";
 import { sha256 } from "./hash";
 import type { OutboundRepo } from "./repo";
 
@@ -146,6 +147,25 @@ export function danchuMarketRoutes(deps: { api: DanchuApi; market?: MarketRepo }
     const card = memoryCard(r.body);
     if (!card) return c.json({ error: "unavailable" }, 503);
     return c.json({ source: "danchu", ...card });
+  });
+
+  // 견적서 초안 만들기. 단추 quote_doc(auto: 의뢰자에게 보이지 않는 기관 안 기록, 이미 있으면 그것)을 부르고 요약만 돌려준다. AI는 부르지 않는다
+  app.post("/lab/requests/:no/draft", async (c) => {
+    const s = c.get("session");
+    if (s.role !== "cro") return c.json({ error: "forbidden" }, 403);
+    const no = c.req.param("no");
+    if (!RFQ_NO.test(no)) return c.json({ error: "not_found" }, 404);
+    const r = await deps.api.read(token(c.req.header("authorization")), { action: "quote_doc", rfqNo: no }, { long: true });
+    const err = (r.body as { error?: unknown } | null)?.error;
+    if (r.status === 409 && err === "not_joined") return c.json({ source: "danchu", card: null, reason: "not_joined" });
+    if (r.status === 403 && err !== "unauthorized") return c.json({ source: "danchu", card: null, reason: "off" });
+    if (r.status === 401) return c.json({ error: "unauthorized" }, 401);
+    if (r.status === 404) return c.json({ error: "not_found" }, 404);
+    if (r.status === 429) return c.json({ error: "rate_limited" }, 429);
+    if (r.status !== 200) return c.json({ error: "unavailable" }, 503);
+    const card = draftCard(r.body);
+    if (!card) return c.json({ error: "unavailable" }, 503);
+    return c.json({ source: "danchu", card });
   });
 
   // 받는 기관 고르기·선정은 단추 규칙(단추가 기관에 보냄, 비교표 연 뒤 선정)으로 바뀐다. 선정은 5단계에서 단추 입구로 연다.

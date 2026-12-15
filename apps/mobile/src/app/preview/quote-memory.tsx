@@ -1,4 +1,4 @@
-// 예시 화면: 받은 요청 화면 안의 "비슷한 지난 견적" 카드를 로그인 없이 본다(지어낸 값만).
+// 예시 화면: 받은 요청 화면 안의 "견적서 초안"과 "비슷한 지난 견적" 카드를 로그인 없이 본다(지어낸 값만, 단추를 부르지 않는다).
 // 미리보기 빌드에서만 열고 실제 서비스에서는 숨긴다(previewOpen). ?state=few|off 로 카드가 없는 모습도 본다.
 import { useLocalSearchParams } from 'expo-router';
 import { Info } from 'phosphor-react-native';
@@ -7,10 +7,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { NotFound } from '@/components/chat/NotFound';
 import { DanchuLabView } from '@/components/lab/DanchuLab';
+import { QuoteDraft } from '@/components/lab/QuoteDraftCard';
 import { QuoteMemoryCard } from '@/components/lab/QuoteMemoryCard';
 import { Txt } from '@/components/ui/Txt';
 import { fonts, radius, space, tokens } from '@/constants/theme';
-import { previewOpen, SAMPLE_CARD, SAMPLE_ITEM, SAMPLE_STATES, type SampleState } from '@/lib/quoteMemorySample';
+import { previewOpen, SAMPLE_CARD, SAMPLE_ITEM, SAMPLE_STATES, sampleDraft, type SampleState } from '@/lib/quoteMemorySample';
 
 const isState = (v: unknown): v is SampleState => SAMPLE_STATES.some((s) => s.key === v);
 
@@ -59,7 +60,9 @@ export default function QuoteMemoryPreview() {
     </View>
   );
 
-  return <DanchuLabView it={SAMPLE_ITEM} memory={memory} top={top} />;
+  // 예시 견적서는 단추에 없어서 열기를 눌러도 아무 일도 하지 않는다
+  const draft = <QuoteDraft no={SAMPLE_ITEM.no} make={sampleDraft} open={() => undefined} />;
+  return <DanchuLabView it={SAMPLE_ITEM} draft={draft} memory={memory} top={top} />;
 }
 
 const styles = StyleSheet.create({
