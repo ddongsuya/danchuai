@@ -30,8 +30,9 @@ export function QuoteMemoryCard({ data }: { data: MemoryCardData }) {
         </Txt>
       </View>
 
-      {data.tests.map((t) => (
-        <View key={t.item} style={[styles.block, styles.line]}>
+      {data.tests.map((t, ti) => (
+        // 같은 이름의 시험이 두 번 있을 수 있어 순서를 키에 넣는다
+        <View key={`${ti}:${t.item}`} style={[styles.block, styles.line]}>
           <Txt variant="small" style={{ fontFamily: fonts.semibold }}>
             {t.item}
           </Txt>
