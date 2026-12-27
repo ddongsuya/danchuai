@@ -127,14 +127,14 @@ export function IdeasView({ ideas, onGo, initialOpen }: { ideas: Idea[] | null; 
 }
 
 const styles = StyleSheet.create({
-  bone: { height: 54, borderRadius: 12, backgroundColor: tokens.sunken },
+  bone: { height: 54, borderRadius: 10, backgroundColor: tokens.sunken },
   desc: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22.4 },
   incHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: tokens.line, paddingTop: 12 },
-  incTitle: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
+  incTitle: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
   inc: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   incText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
   btns: { flexDirection: 'row', gap: 8, marginTop: 6 },
-  more: { width: 46, height: 46, borderRadius: 23, backgroundColor: tokens.selected, alignItems: 'center', justifyContent: 'center' },
-  ok: { flex: 1, height: 46, borderRadius: 23, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
-  okText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20 },
+  more: { width: 46, height: 46, borderRadius: 999, backgroundColor: tokens.selected, alignItems: 'center', justifyContent: 'center' },
+  ok: { flex: 1, height: 46, borderRadius: 999, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  okText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
 });

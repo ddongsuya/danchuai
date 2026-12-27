@@ -106,7 +106,7 @@ function QuoteHits({ card, initial }: { card: Card; initial?: QuoteHitView[] }) 
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: uc(18), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: uc(14), paddingVertical: uc(10), gap: uc(2) },
+  card: { backgroundColor: tokens.surface, borderRadius: uc(14), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: uc(14), paddingVertical: uc(10), gap: uc(2) },
   head: { flexDirection: 'row', alignItems: 'center', gap: uc(8), paddingBottom: uc(6) },
   row: { paddingVertical: uc(10), gap: uc(3) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },

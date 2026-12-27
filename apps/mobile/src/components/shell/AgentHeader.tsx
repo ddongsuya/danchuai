@@ -124,11 +124,11 @@ const styles = StyleSheet.create({
   agent: { position: 'absolute', left: 60, right: 60, top: 0, alignItems: 'center' },
   face: { marginTop: -5, marginBottom: -4 },
   // .nm: 위로 6 겹침, 흰 알약, 가로 10, 글 12 굵게, 줄 1.35
-  tag: { marginTop: -6, backgroundColor: '#ffffff', borderRadius: 999, paddingVertical: 1, paddingHorizontal: 10, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  tag: { marginTop: -6, backgroundColor: tokens.surface, borderRadius: 20, paddingVertical: 1, paddingHorizontal: 10, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   name: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16.2, color: tokens.text, textAlign: 'center' },
   status: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
-  statusText: { fontFamily: fonts.semibold, fontSize: 11.5, lineHeight: 15.5 },
-  circle: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center', ...shadow },
-  pill: { height: 42, paddingHorizontal: 16, borderRadius: 21, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center', ...shadow },
+  statusText: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 15.5 },
+  circle: { width: 42, height: 42, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', ...shadow },
+  pill: { height: 42, paddingHorizontal: 16, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', ...shadow },
   pillText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, color: tokens.text },
 });

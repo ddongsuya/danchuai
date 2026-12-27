@@ -25,7 +25,7 @@ const icon: Record<StateTone, ReactNode> = {
 const bigIcon: Record<StateTone, ReactNode> = {
   error: <WarningCircle size={u(40)} weight="fill" color={tokens.danger} />,
   wait: (
-    <View style={{ width: u(56), height: u(56), borderRadius: u(16), backgroundColor: tokens.waitSoft, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ width: u(56), height: u(56), borderRadius: u(14), backgroundColor: tokens.waitSoft, alignItems: 'center', justifyContent: 'center' }}>
       <HourglassMedium size={u(30)} color={tokens.wait} />
     </View>
   ),
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
   left: { flex: 1, justifyContent: 'center', alignItems: 'flex-start', gap: space.md, paddingBottom: u(96) },
   big: { fontSize: u(22), lineHeight: u(30), marginTop: space.xs },
   mid: { alignItems: 'center', gap: space.md },
-  title: { textAlign: 'center', fontSize: u(20), lineHeight: u(28) },
+  title: { textAlign: 'center', fontSize: u(22), lineHeight: u(28) },
   center: { textAlign: 'center' },
   actions: { gap: space.sm },
 });

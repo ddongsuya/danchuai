@@ -88,7 +88,7 @@ function Row({ k, v }: { k: string; v: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: u(16), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
+  card: { backgroundColor: tokens.surface, borderRadius: u(14), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
   item: { paddingVertical: space.md },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(44) },

@@ -297,7 +297,7 @@ function RunCard({ card, busy, onUndo, agentName, allowing, onAllow, onReject }:
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  time: { width: 36, fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 20 },
+  time: { width: 36, fontFamily: fonts.medium, fontSize: 12, lineHeight: 20 },
   rowText: { flex: 1, fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
   flag: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18 },
   undo: { minHeight: uc(36), paddingHorizontal: uc(10), justifyContent: 'center' },
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     minHeight: uc(52),
     paddingHorizontal: uc(14),
     paddingVertical: uc(10),
-    borderRadius: uc(18),
+    borderRadius: uc(14),
     borderWidth: 1,
     borderColor: tokens.border,
     backgroundColor: tokens.surface,

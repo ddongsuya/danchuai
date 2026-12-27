@@ -95,8 +95,8 @@ export function LibraryView({ role, rows, error, onRetry, now }: { role: AgentRo
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingVertical: 12, paddingHorizontal: 2 },
-  name: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22.5 },
-  sub: { fontFamily: fonts.regular, fontSize: 12.5, lineHeight: 18 },
+  name: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 22.5 },
+  sub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   foot: { marginTop: 28, textAlign: 'center', fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
   bone: { height: 40, borderRadius: 10, backgroundColor: tokens.sunken },
 });

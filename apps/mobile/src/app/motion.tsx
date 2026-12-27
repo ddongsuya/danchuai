@@ -134,6 +134,6 @@ const styles = StyleSheet.create({
   load: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   acts: { flexDirection: 'row', gap: space.sm, marginTop: space.xl },
   sheet: { backgroundColor: tokens.surface, borderTopLeftRadius: radius.approval, borderTopRightRadius: radius.approval, paddingTop: u(10), paddingHorizontal: space.xl, paddingBottom: space.xl },
-  grab: { alignSelf: 'center', width: u(40), height: u(4), borderRadius: u(2), backgroundColor: tokens.border, marginBottom: space.lg },
+  grab: { alignSelf: 'center', width: u(40), height: u(4), borderRadius: radius.pill, backgroundColor: tokens.border, marginBottom: space.lg },
   option: { minHeight: u(56), justifyContent: 'center', borderTopWidth: 1, borderTopColor: tokens.border },
 });

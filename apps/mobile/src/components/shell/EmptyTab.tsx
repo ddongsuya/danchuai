@@ -25,6 +25,6 @@ export function EmptyTab({ Icon, title, body }: { Icon: PhosphorIcon; title: str
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: 6, paddingHorizontal: 32, paddingTop: 96 },
-  ico: { width: 52, height: 52, borderRadius: 16, backgroundColor: tokens.group, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  ico: { width: 52, height: 52, borderRadius: 14, backgroundColor: tokens.group, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   center: { textAlign: 'center' },
 });

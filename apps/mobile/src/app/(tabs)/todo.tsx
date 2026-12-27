@@ -196,6 +196,6 @@ const styles = StyleSheet.create({
   none: { paddingHorizontal: 2, paddingVertical: 10 },
   lead: { width: 20, alignItems: 'center', paddingTop: 2 },
   add: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: tokens.line, marginTop: 8, paddingVertical: 12, paddingHorizontal: 2 },
-  addText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
-  input: { height: 48, borderRadius: 14, backgroundColor: tokens.group, paddingHorizontal: 14, fontFamily: fonts.regular, fontSize: 15, color: tokens.text },
+  addText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
+  input: { height: 48, borderRadius: 14, backgroundColor: tokens.group, paddingHorizontal: 14, fontFamily: fonts.regular, fontSize: 16, color: tokens.text },
 });

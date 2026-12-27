@@ -14,10 +14,10 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    [fonts.regular]: require('../../assets/fonts/WantedSans-Regular.otf'),
-    [fonts.medium]: require('../../assets/fonts/WantedSans-Medium.otf'),
-    [fonts.semibold]: require('../../assets/fonts/WantedSans-SemiBold.otf'),
-    [fonts.bold]: require('../../assets/fonts/WantedSans-Bold.otf'),
+    [fonts.regular]: require('../../assets/fonts/Pretendard-Regular.otf'),
+    [fonts.medium]: require('../../assets/fonts/Pretendard-Medium.otf'),
+    [fonts.semibold]: require('../../assets/fonts/Pretendard-SemiBold.otf'),
+    [fonts.bold]: require('../../assets/fonts/Pretendard-Bold.otf'),
   });
 
   if (!loaded && !error) return null;

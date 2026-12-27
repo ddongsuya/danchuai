@@ -46,7 +46,7 @@ export function DraftLine({ k, v, bold, right }: { k: string; v: string; bold?: 
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: uc(18), borderWidth: 1, borderColor: tokens.border, padding: uc(14), gap: uc(6) },
+  card: { backgroundColor: tokens.surface, borderRadius: uc(14), borderWidth: 1, borderColor: tokens.border, padding: uc(14), gap: uc(6) },
   act: { marginTop: uc(10) },
   to: { flexDirection: 'row', alignItems: 'center', gap: uc(8), marginTop: uc(8), paddingTop: uc(8), borderTopWidth: 1, borderTopColor: tokens.border, minHeight: uc(44) },
 });

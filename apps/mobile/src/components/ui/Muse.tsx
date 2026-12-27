@@ -12,10 +12,10 @@ import { fonts, tokens } from '@/constants/theme';
 
 /** 색 칸 그림의 바탕·선 색(소식·맡길 일) */
 export const PIC = {
-  blue: { bg: tokens.tintBlue, fg: '#0447d6' },
-  yellow: { bg: tokens.tintYellow, fg: '#a86b00' },
-  purple: { bg: tokens.tintPurple, fg: '#6a43d6' },
-  green: { bg: tokens.tintGreen, fg: '#2f9e57' },
+  blue: { bg: tokens.tintBlue, fg: tokens.ink },
+  yellow: { bg: tokens.tintYellow, fg: tokens.ink },
+  purple: { bg: tokens.tintPurple, fg: tokens.ink },
+  green: { bg: tokens.tintGreen, fg: tokens.ok },
 } as const;
 export type PicTone = keyof typeof PIC;
 
@@ -213,7 +213,7 @@ export function Chk({ on, onPress, label }: { on: boolean; onPress: () => void; 
 export function Buttons2({ left, right, onLeft, onRight, busy, disabled, height = 40, leftWhite }: { left: string; right: string; onLeft: () => void; onRight: () => void; busy?: boolean; disabled?: boolean; height?: number; leftWhite?: boolean }) {
   return (
     <View style={s.b2}>
-      <Press label={left} disabled={busy || disabled} onPress={onLeft} style={[s.b2Btn, { height, backgroundColor: leftWhite ? '#ffffff' : tokens.selected }]}>
+      <Press label={left} disabled={busy || disabled} onPress={onLeft} style={[s.b2Btn, { height, backgroundColor: leftWhite ? tokens.surface : tokens.selected }]}>
         <Txt style={s.b2Text}>{left}</Txt>
       </Press>
       <Press label={right} disabled={busy || disabled} onPress={onRight} style={[s.b2Btn, { height, backgroundColor: disabled ? tokens.selected : tokens.primary }]}>
@@ -274,40 +274,40 @@ const s = StyleSheet.create({
   pageRoot: { flex: 1, backgroundColor: tokens.backdrop },
   pagePanel: { flex: 1, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 16, paddingHorizontal: 16 },
   pageHead: { height: 42, alignItems: 'center', justifyContent: 'center' },
-  pageBack: { position: 'absolute', left: 0, top: 0, width: 42, height: 42, borderRadius: 21, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
-  pageTitle: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
+  pageBack: { position: 'absolute', left: 0, top: 0, width: 42, height: 42, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
+  pageTitle: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
   pageFoot: { position: 'absolute', left: 16, right: 16 },
   post: { flexDirection: 'row', gap: 12, paddingVertical: 14, paddingHorizontal: 2, borderBottomWidth: 1, borderBottomColor: tokens.line },
   noLine: { borderBottomWidth: 0 },
-  pic: { width: 32, height: 32, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  info: { marginTop: 8, backgroundColor: tokens.group, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, gap: 4 },
+  pic: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  info: { marginTop: 8, backgroundColor: tokens.group, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, gap: 4 },
   infoRow: { flexDirection: 'row', justifyContent: 'space-between' },
   infoText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
-  grp: { backgroundColor: '#ffffff', borderRadius: 16, overflow: 'hidden' },
+  grp: { backgroundColor: tokens.surface, borderRadius: 14, overflow: 'hidden' },
   li: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, paddingHorizontal: 14 },
   liTop: { alignItems: 'flex-start' },
   liLine: { borderTopWidth: 1, borderTopColor: tokens.line },
   liSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   v: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
   vText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
-  gl: { fontFamily: fonts.semibold, fontSize: 12.5, lineHeight: 18, marginTop: 18, marginBottom: 6, marginHorizontal: 6 },
-  seg: { flexDirection: 'row', backgroundColor: tokens.seg, borderRadius: 999, padding: 4 },
-  segItem: { flex: 1, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  seg2On: { backgroundColor: '#ffffff', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  gl: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18, marginTop: 18, marginBottom: 6, marginHorizontal: 6 },
+  seg: { flexDirection: 'row', backgroundColor: tokens.seg, borderRadius: 20, padding: 4 },
+  segItem: { flex: 1, height: 34, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  seg2On: { backgroundColor: tokens.surface, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   seg5On: { backgroundColor: tokens.segOn },
   segText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
   sec: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 12, paddingHorizontal: 2, paddingBottom: 4 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
+  dot: { width: 8, height: 8, borderRadius: 999 },
   secText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 21 },
   item: { flexDirection: 'row', gap: 10, paddingVertical: 10, paddingHorizontal: 2 },
   kebab: { width: 28, height: 28, marginLeft: 'auto', alignItems: 'center', justifyContent: 'center', marginTop: -2 },
   chkHit: { width: 24, height: 24, alignItems: 'flex-start', justifyContent: 'flex-start', paddingTop: 2 },
-  chk: { width: 20, height: 20, borderWidth: 1.8, borderColor: tokens.icon2, borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
+  chk: { width: 20, height: 20, borderWidth: 1.8, borderColor: tokens.icon2, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   chkOn: { backgroundColor: tokens.primary, borderColor: tokens.primary },
   b2: { flexDirection: 'row', gap: 8 },
-  b2Btn: { flex: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  b2Text: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20 },
+  b2Btn: { flex: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  b2Text: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
   sheetWrap: { position: 'absolute', left: 8, right: 8, bottom: 8 },
-  sheet: { backgroundColor: '#ffffff', borderRadius: 34, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, gap: 12 },
+  sheet: { backgroundColor: tokens.surface, borderRadius: 20, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, gap: 12 },
   full: { position: 'absolute', top: 44, left: 0, right: 0, bottom: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 16, paddingHorizontal: 16 },
 });

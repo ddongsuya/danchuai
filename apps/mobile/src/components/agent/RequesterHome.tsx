@@ -135,13 +135,13 @@ function RecentCard({ recent, onRetry, onOpen, onAll }: { recent: RecentState; o
 
 const styles = StyleSheet.create({
   picks: { gap: 8 },
-  pick: { height: 38, borderRadius: 19, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
+  pick: { height: 38, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
   pickText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
-  box: { backgroundColor: '#ffffff', borderRadius: 14, paddingHorizontal: 12 },
+  box: { backgroundColor: tokens.surface, borderRadius: 14, paddingHorizontal: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 },
   line: { borderTopWidth: 1, borderTopColor: tokens.line },
   rowTitle: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   metaText: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 17 },
-  bone: { height: 13, borderRadius: 7, backgroundColor: tokens.sunken },
+  bone: { height: 13, borderRadius: 999, backgroundColor: tokens.sunken },
 });

@@ -190,9 +190,9 @@ const styles = StyleSheet.create({
   bottom: { paddingHorizontal: space.xl, paddingTop: space.sm, paddingBottom: space.md },
   meta: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   list: { paddingHorizontal: space.md, gap: u(2), paddingBottom: space.lg },
-  item: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.sm, borderRadius: u(16) },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.sm, borderRadius: u(14) },
   ico: { width: u(44), height: u(44), borderRadius: u(14), backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
-  dot: { position: 'absolute', top: u(-2), right: u(-2), width: u(10), height: u(10), borderRadius: u(5), backgroundColor: tokens.ink, borderWidth: 2, borderColor: tokens.bg },
+  dot: { position: 'absolute', top: u(-2), right: u(-2), width: u(10), height: u(10), borderRadius: radius.pill, backgroundColor: tokens.ink, borderWidth: 2, borderColor: tokens.bg },
   state: { flex: 1, justifyContent: 'center', paddingHorizontal: space.xxl },
-  bone: { height: u(14), borderRadius: u(7), backgroundColor: tokens.sunken },
+  bone: { height: u(14), borderRadius: radius.pill, backgroundColor: tokens.sunken },
 });

@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   dim: { backgroundColor: tokens.overlay },
   end: { flex: 1, justifyContent: 'flex-end' },
   body: { backgroundColor: tokens.surface, borderTopLeftRadius: radius.approval, borderTopRightRadius: radius.approval, paddingTop: u(10), paddingHorizontal: space.xl, maxWidth: u(640), width: '100%', alignSelf: 'center' },
-  grab: { width: u(40), height: u(5), borderRadius: u(3), backgroundColor: tokens.border, alignSelf: 'center', marginBottom: space.xl },
+  grab: { width: u(40), height: u(5), borderRadius: radius.pill, backgroundColor: tokens.border, alignSelf: 'center', marginBottom: space.xl },
   title: { fontSize: u(22), lineHeight: u(30), marginBottom: space.md },
   foot: { marginTop: space.lg, gap: space.xs },
 });

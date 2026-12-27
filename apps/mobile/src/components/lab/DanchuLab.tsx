@@ -209,7 +209,7 @@ function Row({ k, v }: { k: string; v: string }) {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, overflow: 'hidden' },
-  bone: { height: u(16), borderRadius: u(8), backgroundColor: tokens.sunken },
+  bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   err: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   stat: { flexDirection: 'row', alignItems: 'baseline' },
   tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(11), paddingHorizontal: u(14), gap: space.md },

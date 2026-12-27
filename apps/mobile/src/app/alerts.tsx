@@ -143,6 +143,6 @@ const styles = StyleSheet.create({
   line: { position: 'absolute', top: 0, left: 18, right: 0, height: 1, backgroundColor: tokens.border },
   ico: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  dotOn: { width: 7, height: 7, borderRadius: 4, backgroundColor: tokens.primary },
-  bone: { height: 13, borderRadius: 7, backgroundColor: tokens.sunken },
+  dotOn: { width: 7, height: 7, borderRadius: 999, backgroundColor: tokens.primary },
+  bone: { height: 13, borderRadius: 999, backgroundColor: tokens.sunken },
 });

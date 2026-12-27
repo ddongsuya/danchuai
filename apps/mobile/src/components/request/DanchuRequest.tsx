@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     borderColor: tokens.border,
     overflow: "hidden",
   },
-  bone: { height: u(16), borderRadius: u(8), backgroundColor: tokens.sunken },
+  bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   err: { flexDirection: "row", alignItems: "center", gap: u(8) },
   tr: {
     flexDirection: "row",

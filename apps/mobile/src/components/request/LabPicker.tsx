@@ -123,7 +123,7 @@ export function LabPicker({ initial, onClose, onDone }: Props) {
                     {initialOf(item.name)}
                   </Txt>
                 </View>
-                <Txt variant="label" style={{ flex: 1, fontSize: u(15.5) }} numberOfLines={1}>
+                <Txt variant="label" style={{ flex: 1, fontSize: u(16) }} numberOfLines={1}>
                   {item.name}
                 </Txt>
                 <View style={[styles.ck, sel && styles.ckOn]}>{sel && <Check size={u(15)} weight="bold" color={tokens.onInk} />}</View>
@@ -148,14 +148,14 @@ const styles = StyleSheet.create({
   input: { flex: 1, minWidth: 0, height: '100%', fontFamily: fonts.regular, fontSize: u(16), color: tokens.text },
   picked: { flexDirection: 'row', flexWrap: 'wrap', gap: u(6), paddingHorizontal: space.xl, paddingBottom: space.md },
   who: { flexDirection: 'row', alignItems: 'center', gap: u(7), height: u(32), paddingLeft: u(4), paddingRight: u(8), borderRadius: radius.pill, backgroundColor: tokens.sunken, maxWidth: '100%' },
-  av: { width: u(24), height: u(24), borderRadius: u(12), backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
+  av: { width: u(24), height: u(24), borderRadius: radius.pill, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
   sect: { paddingHorizontal: space.xl, paddingTop: u(10), paddingBottom: u(6), fontFamily: fonts.bold },
   lab: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.xl, minHeight: u(60) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  lav: { width: u(40), height: u(40), borderRadius: u(12), backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
-  ck: { width: u(26), height: u(26), borderRadius: u(13), borderWidth: 1.5, borderColor: tokens.borderInput, alignItems: 'center', justifyContent: 'center' },
+  lav: { width: u(40), height: u(40), borderRadius: u(10), backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
+  ck: { width: u(26), height: u(26), borderRadius: radius.pill, borderWidth: 1.5, borderColor: tokens.borderInput, alignItems: 'center', justifyContent: 'center' },
   ckOn: { backgroundColor: tokens.ink, borderColor: tokens.ink },
-  bone: { height: u(14), borderRadius: u(7), backgroundColor: tokens.sunken },
+  bone: { height: u(14), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   state: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: u(14) },
   empty: { textAlign: 'center', paddingTop: u(40) },
   foot: { paddingHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.sm, borderTopWidth: 1, borderTopColor: tokens.border, backgroundColor: tokens.bg },

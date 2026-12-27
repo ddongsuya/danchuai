@@ -151,7 +151,7 @@ export function QuoteEditor({ initial, initialWeeks, onClose, onSave }: Props) {
 }
 
 function Sum({ label, value, total }: { label: string; value: string; total?: boolean }) {
-  const s = total ? { fontFamily: fonts.bold, fontSize: u(17) } : undefined;
+  const s = total ? { fontFamily: fonts.bold, fontSize: u(16) } : undefined;
   return (
     <View style={styles.sumLn}>
       <Txt variant="small" color={total ? tokens.text : tokens.muted} style={s}>
