@@ -13,7 +13,7 @@ export function LogoutDialog({ visible, busy, onClose, onConfirm }: { visible: b
       <Txt variant="heading" accessibilityRole="header">
         로그아웃할까요?
       </Txt>
-      <Txt variant="small" color={tokens.muted} style={{ marginTop: u(6) }}>
+      <Txt variant="small" color={tokens.muted} style={{ marginTop: u(4) }}>
         대화 기록은 그대로 남아요.
       </Txt>
       <View style={styles.acts}>

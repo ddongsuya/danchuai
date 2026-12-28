@@ -88,12 +88,12 @@ function Row({ k, v }: { k: string; v: string }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: u(16), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
+  card: { backgroundColor: tokens.surface, borderRadius: u(14), borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
   item: { paddingVertical: space.md },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(44) },
   flip: { transform: [{ rotate: '180deg' }] },
-  more: { gap: u(6), paddingTop: space.sm },
+  more: { gap: u(4), paddingTop: space.sm },
   row: { flexDirection: 'row', gap: space.md },
   k: { width: u(64) },
   link: { textDecorationLine: 'underline', marginTop: space.xs },

@@ -58,5 +58,5 @@ const styles = StyleSheet.create({
   dim: { backgroundColor: tokens.overlay },
   // 시안 .dlg: 좌우 20, 모서리 24, 안쪽 22/20/16
   center: { flex: 1, justifyContent: 'center', padding: space.xl },
-  card: { backgroundColor: tokens.surface, borderRadius: u(24), paddingTop: u(22), paddingHorizontal: space.xl, paddingBottom: space.lg, maxWidth: u(400), width: '100%', alignSelf: 'center' },
+  card: { backgroundColor: tokens.surface, borderRadius: u(20), paddingTop: u(20), paddingHorizontal: space.xl, paddingBottom: space.lg, maxWidth: u(400), width: '100%', alignSelf: 'center' },
 });

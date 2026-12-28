@@ -13,11 +13,11 @@ export function RevokeDialog({ visible, busy, error, onClose, onConfirm }: { vis
       <Txt variant="heading" accessibilityRole="header">
         에이전트 동의를 철회할까요?
       </Txt>
-      <Txt variant="small" color={tokens.muted} style={{ marginTop: u(6) }}>
+      <Txt variant="small" color={tokens.muted} style={{ marginTop: u(4) }}>
         에이전트 대화와 기록이 지워져요. 단추 계정은 그대로예요.
       </Txt>
       {error ? (
-        <Txt variant="small" color={tokens.danger} accessibilityRole="alert" style={{ marginTop: u(6) }}>
+        <Txt variant="small" color={tokens.danger} accessibilityRole="alert" style={{ marginTop: u(4) }}>
           {error}
         </Txt>
       ) : null}

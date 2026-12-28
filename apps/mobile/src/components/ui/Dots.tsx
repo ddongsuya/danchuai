@@ -36,5 +36,5 @@ function Dot({ i, t, color, still }: { i: number; t: SharedValue<number>; color:
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: u(4), alignItems: 'center' },
-  dot: { width: u(5), height: u(5), borderRadius: u(3) },
+  dot: { width: u(5), height: u(5), borderRadius: 999 },
 });

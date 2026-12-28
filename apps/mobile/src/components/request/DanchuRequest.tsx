@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
     borderColor: tokens.border,
     overflow: "hidden",
   },
-  bone: { height: u(16), borderRadius: u(8), backgroundColor: tokens.sunken },
+  bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   err: { flexDirection: "row", alignItems: "center", gap: u(8) },
   tr: {
     flexDirection: "row",
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   k: { width: u(96) },
   facts: { paddingHorizontal: space.lg },
-  lab: { paddingVertical: u(14), paddingHorizontal: space.lg, gap: u(4) },
+  lab: { paddingVertical: u(12), paddingHorizontal: space.lg, gap: u(4) },
   labTop: { flexDirection: "row", alignItems: "center", gap: space.md },
   labName: {
     flex: 1,

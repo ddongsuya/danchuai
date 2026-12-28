@@ -66,11 +66,11 @@ export function Button({ title, onPress, kind = 'ink', icon, tall, flex, disable
 }
 
 const styles = StyleSheet.create({
-  base: { height: u(44), paddingHorizontal: u(18), borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  base: { height: u(44), paddingHorizontal: u(20), borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   tall: { height: u(52) },
   chat: { height: uc(38), paddingHorizontal: uc(16) },
   chatTall: { height: uc(46) },
-  chatText: { paddingHorizontal: uc(10) },
+  chatText: { paddingHorizontal: uc(12) },
   bar: { height: u(56), borderRadius: 0 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   hide: { opacity: 0 },

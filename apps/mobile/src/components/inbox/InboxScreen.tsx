@@ -134,7 +134,7 @@ export function InboxScreen({ role, title = '요청함', items, filters, load = 
                     <Icon size={u(20)} color={tokens.muted} />
                     {fresh && <View style={styles.dot} />}
                   </View>
-                  <View style={{ flex: 1, gap: u(6) }}>
+                  <View style={{ flex: 1, gap: u(4) }}>
                     <Txt variant="label" style={{ fontFamily: fonts.semibold }} numberOfLines={1}>
                       {item.title}
                     </Txt>
@@ -180,19 +180,19 @@ function Skeleton() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: u(14), paddingTop: u(6), paddingBottom: u(10) },
-  ask: { flexDirection: 'row', alignItems: 'center', gap: u(6), height: u(36), paddingHorizontal: u(14), borderRadius: radius.pill, backgroundColor: tokens.sunken },
+  nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: u(16), paddingTop: u(4), paddingBottom: u(8) },
+  ask: { flexDirection: 'row', alignItems: 'center', gap: u(4), height: u(36), paddingHorizontal: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   title: { paddingHorizontal: space.xl, paddingTop: u(4), paddingBottom: space.md },
-  tabTitle: { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 12 },
-  filters: { flexDirection: 'row', gap: space.sm, paddingHorizontal: space.xl, paddingBottom: u(14) },
-  filter: { flexDirection: 'row', alignItems: 'center', gap: u(6), height: u(36), paddingHorizontal: u(14), borderRadius: radius.pill, backgroundColor: tokens.sunken, justifyContent: 'center' },
+  tabTitle: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 12 },
+  filters: { flexDirection: 'row', gap: space.sm, paddingHorizontal: space.xl, paddingBottom: u(12) },
+  filter: { flexDirection: 'row', alignItems: 'center', gap: u(4), height: u(36), paddingHorizontal: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken, justifyContent: 'center' },
   filterOn: { backgroundColor: tokens.ink },
   bottom: { paddingHorizontal: space.xl, paddingTop: space.sm, paddingBottom: space.md },
   meta: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   list: { paddingHorizontal: space.md, gap: u(2), paddingBottom: space.lg },
-  item: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.sm, borderRadius: u(16) },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.sm, borderRadius: u(14) },
   ico: { width: u(44), height: u(44), borderRadius: u(14), backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
-  dot: { position: 'absolute', top: u(-2), right: u(-2), width: u(10), height: u(10), borderRadius: u(5), backgroundColor: tokens.ink, borderWidth: 2, borderColor: tokens.bg },
+  dot: { position: 'absolute', top: u(-2), right: u(-2), width: u(10), height: u(10), borderRadius: radius.pill, backgroundColor: tokens.ink, borderWidth: 2, borderColor: tokens.bg },
   state: { flex: 1, justifyContent: 'center', paddingHorizontal: space.xxl },
-  bone: { height: u(14), borderRadius: u(7), backgroundColor: tokens.sunken },
+  bone: { height: u(14), borderRadius: radius.pill, backgroundColor: tokens.sunken },
 });

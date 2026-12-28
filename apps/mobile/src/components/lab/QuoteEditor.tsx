@@ -151,7 +151,7 @@ export function QuoteEditor({ initial, initialWeeks, onClose, onSave }: Props) {
 }
 
 function Sum({ label, value, total }: { label: string; value: string; total?: boolean }) {
-  const s = total ? { fontFamily: fonts.bold, fontSize: u(17) } : undefined;
+  const s = total ? { fontFamily: fonts.bold, fontSize: u(16) } : undefined;
   return (
     <View style={styles.sumLn}>
       <Txt variant="small" color={total ? tokens.text : tokens.muted} style={s}>
@@ -166,7 +166,7 @@ function Sum({ label, value, total }: { label: string; value: string; total?: bo
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  nav: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: u(14), paddingTop: u(6), paddingBottom: u(10) },
+  nav: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: u(16), paddingTop: u(4), paddingBottom: u(8) },
   title: { flex: 1, textAlign: 'center' },
   content: { paddingHorizontal: space.xl, paddingBottom: space.xl, gap: space.lg },
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, overflow: 'hidden' },
@@ -176,13 +176,13 @@ const styles = StyleSheet.create({
   colLabel: { flex: 1.3, minWidth: 0 },
   colAmount: { flex: 1, minWidth: 0 },
   colDel: { width: u(44), alignItems: 'center' },
-  input: { height: u(44), borderRadius: radius.inner, backgroundColor: tokens.bg, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: u(10), fontFamily: fonts.regular, fontSize: u(16), color: tokens.text },
+  input: { height: u(44), borderRadius: radius.inner, backgroundColor: tokens.bg, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: u(12), fontFamily: fonts.regular, fontSize: u(16), color: tokens.text },
   num: { textAlign: 'right', fontVariant: ['tabular-nums'] },
-  bad: { borderColor: tokens.danger, borderWidth: 2, paddingHorizontal: u(9) },
+  bad: { borderColor: tokens.danger, borderWidth: 2, paddingHorizontal: u(8) },
   add: { paddingVertical: u(4), alignItems: 'flex-start' },
   weeks: { gap: space.sm },
   weekInput: { width: u(120), backgroundColor: tokens.surface, borderColor: tokens.borderInput },
-  sum: { padding: space.lg, borderRadius: radius.card, backgroundColor: tokens.sunken, gap: u(6) },
+  sum: { padding: space.lg, borderRadius: radius.card, backgroundColor: tokens.sunken, gap: u(4) },
   sumLn: { flexDirection: 'row', justifyContent: 'space-between' },
   foot: { paddingHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.sm, borderTopWidth: 1, borderTopColor: tokens.border, backgroundColor: tokens.bg },
 });

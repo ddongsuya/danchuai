@@ -1,5 +1,5 @@
 // 맡길 일 탭(시안 원본 m05·m06). 비서가 먼저 내놓는 일 목록(색 칸 그림 + 굵은 제목 + 회색 설명).
-// 누르면 아래 시트: 제목(20), 설명(14 #3a3a3e), "포함되는 일" 세 줄, 점 세 개(제안 숨기기) + "좋아요, 맡길게요".
+// 누르면 아래 시트: 제목(20), 설명(14 #3a3a3a), "포함되는 일" 세 줄, 점 세 개(제안 숨기기) + "좋아요, 맡길게요".
 // 제안은 지금 받은 요청·내 요청에서만 만든다(lib/ideas.ts). 숨긴 제안은 기기 안에만 둔다.
 import { router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -63,7 +63,7 @@ export function IdeasView({ ideas, onGo, initialOpen }: { ideas: Idea[] | null; 
   return (
     <TabPage title="맡길 일">
       {ideas === null ? (
-        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 18, paddingTop: 14 }}>
+        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 16, paddingTop: 12 }}>
           {[0, 1, 2].map((i) => (
             <View key={i} style={styles.bone} />
           ))}
@@ -127,14 +127,14 @@ export function IdeasView({ ideas, onGo, initialOpen }: { ideas: Idea[] | null; 
 }
 
 const styles = StyleSheet.create({
-  bone: { height: 54, borderRadius: 12, backgroundColor: tokens.sunken },
+  bone: { height: 54, borderRadius: 8, backgroundColor: tokens.sunken },
   desc: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22.4 },
   incHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: tokens.line, paddingTop: 12 },
-  incTitle: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
-  inc: { flexDirection: 'row', gap: 10, alignItems: 'center' },
+  incTitle: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
+  inc: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   incText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
-  btns: { flexDirection: 'row', gap: 8, marginTop: 6 },
-  more: { width: 46, height: 46, borderRadius: 23, backgroundColor: tokens.selected, alignItems: 'center', justifyContent: 'center' },
-  ok: { flex: 1, height: 46, borderRadius: 23, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
-  okText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20 },
+  btns: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  more: { width: 46, height: 46, borderRadius: 8, backgroundColor: tokens.selected, alignItems: 'center', justifyContent: 'center' },
+  ok: { flex: 1, height: 46, borderRadius: 8, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  okText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
 });

@@ -35,6 +35,6 @@ export function TabPage({ title, header, right, children, scroll = true }: { tit
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
   // .pg: 좌우 14, 위 120(위 막대 106 + 14)
-  content: { paddingHorizontal: 14, paddingTop: 14, paddingBottom: 24 },
-  fixed: { flex: 1, paddingHorizontal: 14, paddingTop: 14 },
+  content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24 },
+  fixed: { flex: 1, paddingHorizontal: 16, paddingTop: 12 },
 });

@@ -92,7 +92,7 @@ export function TodoView({ cro, rows, error, onRetry, goal, report, onGoal, onOp
       {error ? (
         <StateView tone="error" title={error} actions={<Button title="다시 시도" kind="soft" tall onPress={onRetry} />} />
       ) : rows === null ? (
-        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 14, paddingVertical: 10 }}>
+        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 12, paddingVertical: 8 }}>
           {[0, 1].map((i) => (
             <View key={i} style={styles.bone} />
           ))}
@@ -192,10 +192,10 @@ function GoalSheet({ visible, goal, month, onClose, onSave }: { visible: boolean
 }
 
 const styles = StyleSheet.create({
-  bone: { height: 44, borderRadius: 10, backgroundColor: tokens.sunken },
-  none: { paddingHorizontal: 2, paddingVertical: 10 },
+  bone: { height: 44, borderRadius: 8, backgroundColor: tokens.sunken },
+  none: { paddingHorizontal: 2, paddingVertical: 8 },
   lead: { width: 20, alignItems: 'center', paddingTop: 2 },
   add: { flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: tokens.line, marginTop: 8, paddingVertical: 12, paddingHorizontal: 2 },
-  addText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
-  input: { height: 48, borderRadius: 14, backgroundColor: tokens.group, paddingHorizontal: 14, fontFamily: fonts.regular, fontSize: 15, color: tokens.text },
+  addText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
+  input: { height: 48, borderRadius: 12, backgroundColor: tokens.group, paddingHorizontal: 16, fontFamily: fonts.regular, fontSize: 16, color: tokens.text },
 });

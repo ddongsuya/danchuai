@@ -1009,7 +1009,7 @@ function PreviewView({ view }: { view: string }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  nav: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: u(14), paddingTop: u(6), paddingBottom: u(10) },
+  nav: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: u(16), paddingTop: u(4), paddingBottom: u(8) },
   title: { flex: 1, textAlign: 'center' },
   body: { paddingHorizontal: space.xl, paddingBottom: space.xxl, paddingTop: space.md, gap: space.sm },
   gh: { fontFamily: fonts.bold, paddingHorizontal: u(4), paddingTop: space.md, paddingBottom: space.sm },

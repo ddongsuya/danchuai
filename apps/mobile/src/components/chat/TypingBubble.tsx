@@ -49,10 +49,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: uc(4),
     height: uc(36),
-    paddingHorizontal: uc(14),
-    borderRadius: uc(18),
+    paddingHorizontal: uc(16),
+    borderRadius: uc(14),
     borderBottomLeftRadius: uc(6),
     backgroundColor: tokens.agentBubble,
   },
-  dot: { width: uc(6), height: uc(6), borderRadius: uc(3), backgroundColor: tokens.muted },
+  dot: { width: uc(6), height: uc(6), borderRadius: 999, backgroundColor: tokens.muted },
 });

@@ -22,7 +22,7 @@ export function NavBar({ title }: { title: string }) {
 }
 
 const styles = StyleSheet.create({
-  nav: { flexDirection: 'row', alignItems: 'center', gap: u(4), height: u(50), paddingHorizontal: u(6) },
+  nav: { flexDirection: 'row', alignItems: 'center', gap: u(4), height: u(50), paddingHorizontal: u(8) },
   title: { flex: 1, textAlign: 'center' },
   spacer: { width: u(44) },
 });

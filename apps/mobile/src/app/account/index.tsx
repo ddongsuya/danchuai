@@ -152,7 +152,7 @@ function Row({ label, right, first, strong }: { label: string; right: string; fi
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  nav: { flexDirection: 'row', alignItems: 'center', height: u(50), paddingHorizontal: u(6) },
+  nav: { flexDirection: 'row', alignItems: 'center', height: u(50), paddingHorizontal: u(8) },
   title: { paddingTop: space.xs, paddingBottom: space.md },
   body: { paddingHorizontal: space.xl, paddingBottom: space.xxl },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(46), borderTopWidth: 1, borderTopColor: tokens.border },

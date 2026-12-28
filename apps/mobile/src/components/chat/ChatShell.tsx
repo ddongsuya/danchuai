@@ -59,8 +59,8 @@ export function ChatShell({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
   // 시안 원본 .feed: 좌우 14, 위 막대(106) 아래 12부터, 줄 사이 10
-  content: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: space.lg },
-  stack: { gap: 10 },
+  content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: space.lg },
+  stack: { gap: 8 },
   bottom: { paddingBottom: space.md },
   tabBottom: { paddingBottom: 0 },
 });

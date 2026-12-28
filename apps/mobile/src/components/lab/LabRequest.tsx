@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   hidden: { display: 'none' },
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, overflow: 'hidden' },
-  bone: { height: u(16), borderRadius: u(8), backgroundColor: tokens.sunken },
+  bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   row: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   banner: { padding: space.lg, borderRadius: radius.card, backgroundColor: tokens.accentSoft, gap: space.sm },
   muteBanner: { backgroundColor: tokens.sunken },
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   kv: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, minHeight: u(52) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  sum: { marginHorizontal: space.md, marginBottom: space.md, padding: space.md, borderRadius: radius.inner, backgroundColor: tokens.sunken, gap: u(6) },
+  sum: { marginHorizontal: space.md, marginBottom: space.md, padding: space.md, borderRadius: radius.inner, backgroundColor: tokens.sunken, gap: u(4) },
   ln: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   body: { paddingHorizontal: space.lg, paddingBottom: space.lg },
 });

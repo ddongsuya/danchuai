@@ -15,6 +15,6 @@ export function IconButton({ label, onPress, children, plain }: { label: string;
 
 const styles = StyleSheet.create({
   // 시안 .ic: 44 원형 누름 영역, 바탕·테두리 없음
-  btn: { width: u(44), height: u(44), borderRadius: u(22), alignItems: 'center', justifyContent: 'center' },
+  btn: { width: u(44), height: u(44), borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   plain: { backgroundColor: 'transparent', borderWidth: 0 },
 });

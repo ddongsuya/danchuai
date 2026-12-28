@@ -1,6 +1,6 @@
 // 서랍(시안 원본 m09). 지금 화면이 오른쪽으로 300 밀려나고(흰 바탕, 왼쪽 모서리 30, 그림자 -4 0 20 8%),
-// 왼쪽 290 자리에 서랍이 드러난다. 맨 위 비서 이름(22 굵게), "탭" 다섯 줄(지금 탭은 #ececee, 굵기 600),
-// "따로 하는 대화"(이어 쓰는 요청·질문), 맨 아래 설정 원·찾기 알약(#f4f5f7)·새 대화 원.
+// 왼쪽 290 자리에 서랍이 드러난다. 맨 위 비서 이름(22 굵게), "탭" 다섯 줄(지금 탭은 #ececec, 굵기 600),
+// "따로 하는 대화"(이어 쓰는 요청·질문), 맨 아래 설정 원·찾기 알약(#f5f5f5)·새 대화 원.
 // 찾기에 글을 넣으면 따로 하는 대화를 이름으로 거른다. 밀린 화면을 누르면 닫힌다.
 // 들어올 때 0.28초 ease-out, 닫을 때 0.2초 ease-in. 동작 줄이기가 켜지면 밀지 않고 0.2초 흐림 전환만.
 import { useEffect, useState, type ReactNode } from 'react';
@@ -162,21 +162,21 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
   panel: { position: 'absolute', left: 0, top: 0, bottom: 0, width: PANEL, backgroundColor: tokens.bg },
   page: { flex: 1, backgroundColor: tokens.bg },
-  pageOpen: { overflow: 'hidden', backgroundColor: '#ffffff', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 20, shadowOffset: { width: -4, height: 0 }, elevation: 6 },
+  pageOpen: { overflow: 'hidden', backgroundColor: tokens.surface, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 20, shadowOffset: { width: -4, height: 0 }, elevation: 6 },
   body: { flex: 1 },
   // 안쪽 위 30, 왼 18, 오른 14, 아래 20
-  scroll: { paddingTop: 30, paddingLeft: 18, paddingRight: 14, paddingBottom: 12 },
-  title: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 30, marginBottom: 18, color: tokens.text },
-  section: { fontFamily: fonts.semibold, fontSize: 12.5, lineHeight: 18, marginTop: 18, marginBottom: 4 },
-  tab: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12 },
+  scroll: { paddingTop: 28, paddingLeft: 20, paddingRight: 16, paddingBottom: 12 },
+  title: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 30, marginBottom: 16, color: tokens.text },
+  section: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18, marginTop: 16, marginBottom: 4 },
+  tab: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8 },
   tabOn: { backgroundColor: tokens.selected },
-  chat: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12 },
-  rowText: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22.5, color: tokens.text },
+  chat: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8 },
+  rowText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22.5, color: tokens.text },
   none: { paddingHorizontal: 12, paddingTop: 12 },
-  count: { minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: 10, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
-  countText: { fontFamily: fonts.bold, fontSize: 11.5, lineHeight: 15 },
-  foot: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 18, paddingRight: 14, paddingBottom: 20, paddingTop: 8 },
-  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, borderRadius: 21, backgroundColor: tokens.group, paddingHorizontal: 14 },
+  count: { minWidth: 20, height: 20, paddingHorizontal: 8, borderRadius: 999, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  countText: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 },
+  foot: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 20, paddingRight: 16, paddingBottom: 20, paddingTop: 8 },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, borderRadius: 999, backgroundColor: tokens.group, paddingHorizontal: 16 },
   searchIc: { flexShrink: 0 },
-  input: { flex: 1, minWidth: 0, fontFamily: fonts.regular, fontSize: 15, color: tokens.text, paddingVertical: 0, height: 42 },
+  input: { flex: 1, minWidth: 0, fontFamily: fonts.regular, fontSize: 16, color: tokens.text, paddingVertical: 0, height: 42 },
 });

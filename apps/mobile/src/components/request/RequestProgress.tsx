@@ -174,7 +174,7 @@ function Compare({ replies }: { replies: RequesterRecipient[] }) {
                     key={i}
                     variant="small"
                     tabular
-                    style={[styles.v, { width: colW }, row.money && { fontFamily: fonts.bold, fontSize: u(15.5) }, differs && { fontFamily: fonts.bold }]}
+                    style={[styles.v, { width: colW }, row.money && { fontFamily: fonts.bold, fontSize: u(16) }, differs && { fontFamily: fonts.bold }]}
                   >
                     {v}
                   </Txt>
@@ -262,11 +262,11 @@ function SelectSheet({
         <SafeAreaView edges={['bottom']} style={styles.sheetWrap}>
           <View style={styles.sheet} accessibilityViewIsModal>
             <View style={styles.grab} />
-            <Txt variant="heading" style={{ fontSize: u(20) }} accessibilityRole="header">
+            <Txt variant="heading" style={{ fontSize: u(22) }} accessibilityRole="header">
               {chosen ? `${chosen.labName} 선정` : '선정할 기관'}
             </Txt>
             {chosen && (
-              <Txt variant="body" color={tokens.muted} tabular style={{ marginTop: u(6) }}>
+              <Txt variant="body" color={tokens.muted} tabular style={{ marginTop: u(4) }}>
                 {`견적 총액 ${won(chosen.quote!.totalWithVatWon)}${chosen.quote!.durationWeeks ? `, ${chosen.quote!.durationWeeks}주` : ''}`}
               </Txt>
             )}
@@ -350,32 +350,32 @@ function Fact({ icon, title, sub, line }: { icon: ReactNode; title: string; sub:
 
 const styles = StyleSheet.create({
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, overflow: 'hidden' },
-  bone: { height: u(16), borderRadius: u(8), backgroundColor: tokens.sunken },
+  bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   err: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.lg, borderRadius: radius.card, backgroundColor: tokens.accentSoft },
-  trk: { flexDirection: 'row', alignItems: 'center', gap: u(10), paddingVertical: space.md, paddingHorizontal: u(14) },
+  trk: { flexDirection: 'row', alignItems: 'center', gap: u(8), paddingVertical: space.md, paddingHorizontal: u(16) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  av: { width: u(32), height: u(32), borderRadius: u(16), backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
-  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(11), paddingHorizontal: u(14) },
+  av: { width: u(32), height: u(32), borderRadius: radius.pill, backgroundColor: tokens.sunken, alignItems: 'center', justifyContent: 'center' },
+  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(12), paddingHorizontal: u(16) },
   head: { backgroundColor: tokens.sunken },
   k: { flex: 1, minWidth: u(84) },
-  kRow: { flexDirection: 'row', alignItems: 'center', gap: u(7) },
+  kRow: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   v: { textAlign: 'right' },
-  dot: { width: u(7), height: u(7), borderRadius: u(4), backgroundColor: tokens.accent },
-  foot: { paddingHorizontal: u(14), paddingVertical: u(10) },
+  dot: { width: u(7), height: u(7), borderRadius: radius.pill, backgroundColor: tokens.accent },
+  foot: { paddingHorizontal: u(16), paddingVertical: u(8) },
   rh: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, minHeight: u(52) },
   rb: { paddingHorizontal: space.lg, paddingBottom: space.lg, gap: space.md },
   selbar: { paddingHorizontal: space.md, paddingTop: space.sm },
   sheetWrap: { paddingHorizontal: space.sm, paddingBottom: space.sm },
-  sheet: { backgroundColor: tokens.surface, borderRadius: u(32), paddingTop: u(10), paddingHorizontal: space.xl, paddingBottom: u(22) },
-  grab: { width: u(40), height: u(5), borderRadius: u(3), backgroundColor: tokens.border, alignSelf: 'center', marginBottom: u(18) },
+  sheet: { backgroundColor: tokens.surface, borderRadius: u(20), paddingTop: u(8), paddingHorizontal: space.xl, paddingBottom: u(20) },
+  grab: { width: u(40), height: u(5), borderRadius: radius.pill, backgroundColor: tokens.border, alignSelf: 'center', marginBottom: u(16) },
   choices: { marginTop: space.lg, gap: space.sm },
   choice: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(52), paddingHorizontal: space.lg, borderRadius: radius.inner, borderWidth: 1, borderColor: tokens.border },
   choiceOn: { borderColor: tokens.ink, borderWidth: 2, paddingHorizontal: space.lg - 1 },
-  radio: { width: u(22), height: u(22), borderRadius: u(11), borderWidth: 1.5, borderColor: tokens.borderInput, alignItems: 'center', justifyContent: 'center' },
+  radio: { width: u(22), height: u(22), borderRadius: radius.pill, borderWidth: 1.5, borderColor: tokens.borderInput, alignItems: 'center', justifyContent: 'center' },
   radioOn: { borderColor: tokens.ink },
-  radioDot: { width: u(12), height: u(12), borderRadius: u(6), backgroundColor: tokens.ink },
-  facts: { marginTop: u(18) },
-  fact: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: u(11) },
-  acts: { flexDirection: 'row', gap: space.sm, marginTop: u(18) },
+  radioDot: { width: u(12), height: u(12), borderRadius: radius.pill, backgroundColor: tokens.ink },
+  facts: { marginTop: u(16) },
+  fact: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: u(12) },
+  acts: { flexDirection: 'row', gap: space.sm, marginTop: u(16) },
 });

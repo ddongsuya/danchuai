@@ -92,6 +92,6 @@ function QuoteStatus({ quote, onReview }: { quote: DanchuQuoteDraft; onReview: (
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, padding: space.lg, gap: u(6) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, padding: space.lg, gap: u(4) },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

@@ -73,7 +73,7 @@ export function AuthScreen({ title, titleVariant = 'title', gap = space.lg, padT
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
   // 시안 .top / .bd / .ft
-  nav: { height: u(50), paddingHorizontal: u(6), justifyContent: 'center' },
+  nav: { height: u(50), paddingHorizontal: u(8), justifyContent: 'center' },
   body: { flexGrow: 1, paddingHorizontal: space.xl, paddingBottom: space.md },
-  foot: { paddingHorizontal: space.xl, paddingTop: u(10), paddingBottom: space.xl, gap: u(6) },
+  foot: { paddingHorizontal: space.xl, paddingTop: u(8), paddingBottom: space.xl, gap: u(4) },
 });

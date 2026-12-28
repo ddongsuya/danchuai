@@ -220,11 +220,11 @@ function AnswerSheet({ role, no, q, onClose, onDone }: { role: AgentRole; no: st
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(14), gap: u(8) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(12), gap: u(8) },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   item: { gap: u(4), paddingVertical: u(8) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  note: { flexDirection: 'row', alignItems: 'center', gap: u(6) },
+  note: { flexDirection: 'row', alignItems: 'center', gap: u(4) },
   option: { flexDirection: 'row', alignItems: 'center', minHeight: u(52), borderTopWidth: 1, borderTopColor: tokens.border },
   multi: { height: u(112), paddingTop: space.md, textAlignVertical: 'top' },
 });

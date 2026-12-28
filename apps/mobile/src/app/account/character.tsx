@@ -44,7 +44,7 @@ export function CharacterView({ current, initial, busy, error, onSave }: { curre
   return (
     <FullPage
       title="비서 캐릭터"
-      bg="#ffffff"
+      bg={tokens.onInk}
       onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
       foot={
         <View style={{ gap: 8 }}>
@@ -96,20 +96,20 @@ export function CharacterView({ current, initial, busy, error, onSave }: { curre
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', marginTop: 10 },
-  heroName: { fontFamily: fonts.bold, fontSize: 20, lineHeight: 28, marginTop: -6, color: tokens.text },
+  hero: { alignItems: 'center', marginTop: 8 },
+  heroName: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 28, marginTop: -4, color: tokens.text },
   heroSub: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
   // 다섯 칸, 사이 8
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 20 },
-  tile: { width: '18.2%', flexGrow: 1, borderRadius: 18, backgroundColor: tokens.group, paddingTop: 8, paddingHorizontal: 4, paddingBottom: 6, alignItems: 'center', gap: 2 },
-  tileOn: { backgroundColor: tokens.pickBg, borderWidth: 2.5, borderColor: tokens.primary, paddingTop: 5.5, paddingHorizontal: 1.5, paddingBottom: 3.5 },
-  tileName: { fontSize: 12.5, lineHeight: 18, color: tokens.text },
-  check: { position: 'absolute', top: 6, right: 6, zIndex: 1, width: 20, height: 20, borderRadius: 10, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, backgroundColor: tokens.group, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14 },
+  tile: { width: '18.2%', flexGrow: 1, borderRadius: 12, backgroundColor: tokens.group, paddingTop: 8, paddingHorizontal: 4, paddingBottom: 4, alignItems: 'center', gap: 2 },
+  tileOn: { backgroundColor: tokens.pickBg, borderWidth: 2.5, borderColor: tokens.primary, paddingTop: 4, paddingHorizontal: 1.5, paddingBottom: 4 },
+  tileName: { fontSize: 12, lineHeight: 18, color: tokens.text },
+  check: { position: 'absolute', top: 6, right: 6, zIndex: 1, width: 20, height: 20, borderRadius: 999, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16, backgroundColor: tokens.group, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16 },
   nameLabel: { flex: 1, fontFamily: fonts.regular, fontSize: 14, lineHeight: 21, color: tokens.text },
-  nameValue: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22, color: tokens.text },
-  save: { height: 48, borderRadius: 24, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  nameValue: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22, color: tokens.text },
+  save: { height: 48, borderRadius: 8, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
   saveOff: { backgroundColor: tokens.selected },
-  saveText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20 },
+  saveText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
   error: { textAlign: 'center' },
 });

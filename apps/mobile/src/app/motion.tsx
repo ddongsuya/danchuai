@@ -72,7 +72,7 @@ export default function MotionPreview() {
             </Txt>
             <Button title="다시 보기" kind="text" onPress={() => setTitleKey((k) => k + 1)} />
           </View>
-          <StaggerLines key={titleKey} style={{ gap: u(6) }}>
+          <StaggerLines key={titleKey} style={{ gap: u(4) }}>
             <Txt variant="title">단추에 요청했어요</Txt>
             <Txt variant="body" color={tokens.muted}>
               회신 기한 11.26(목)
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   block: { gap: space.sm, paddingBottom: space.lg, borderBottomWidth: 1, borderBottomColor: tokens.border },
   load: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   acts: { flexDirection: 'row', gap: space.sm, marginTop: space.xl },
-  sheet: { backgroundColor: tokens.surface, borderTopLeftRadius: radius.approval, borderTopRightRadius: radius.approval, paddingTop: u(10), paddingHorizontal: space.xl, paddingBottom: space.xl },
-  grab: { alignSelf: 'center', width: u(40), height: u(4), borderRadius: u(2), backgroundColor: tokens.border, marginBottom: space.lg },
+  sheet: { backgroundColor: tokens.surface, borderTopLeftRadius: radius.approval, borderTopRightRadius: radius.approval, paddingTop: u(8), paddingHorizontal: space.xl, paddingBottom: space.xl },
+  grab: { alignSelf: 'center', width: u(40), height: u(4), borderRadius: radius.pill, backgroundColor: tokens.border, marginBottom: space.lg },
   option: { minHeight: u(56), justifyContent: 'center', borderTopWidth: 1, borderTopColor: tokens.border },
 });

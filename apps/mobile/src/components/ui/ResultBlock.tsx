@@ -53,7 +53,7 @@ export function ResultBlock({ title, meta, rows = [], action }: { title: string;
 
 const styles = StyleSheet.create({
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, padding: space.xl, gap: space.md },
-  title: { fontFamily: fonts.bold, fontSize: u(20), lineHeight: u(28) },
-  row: { flexDirection: 'row', gap: space.md, paddingVertical: u(10), borderTopWidth: 1, borderTopColor: tokens.border },
+  title: { fontFamily: fonts.bold, fontSize: u(22), lineHeight: u(28) },
+  row: { flexDirection: 'row', gap: space.md, paddingVertical: u(8), borderTopWidth: 1, borderTopColor: tokens.border },
   k: { width: u(72) },
 });

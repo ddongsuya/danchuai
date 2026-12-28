@@ -19,11 +19,11 @@ export function UserMessage({ text, fresh }: { text: string; fresh?: boolean }) 
   return (
     <Animated.View entering={fresh ? lineEnter(0, reduced) : undefined} style={styles.me}>
       {answer && (
-        <Txt variant="chatCaption" color={tokens.muted}>
+        <Txt variant="chatCaption" color={tokens.border}>
           {answer.field}
         </Txt>
       )}
-      <Txt variant="mBubble">{answer ? answer.value : text}</Txt>
+      <Txt variant="mBubble" color={tokens.onInk}>{answer ? answer.value : text}</Txt>
     </Animated.View>
   );
 }
@@ -108,18 +108,18 @@ export function StepLog({ steps }: { steps: Step[] }) {
 
 const styles = StyleSheet.create({
   // 시안 원본 .me / .ag
-  me: { alignSelf: 'flex-end', maxWidth: '78%', backgroundColor: tokens.myBubble, borderRadius: 20, paddingVertical: 9, paddingHorizontal: 14 },
-  agent: { alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: tokens.agentBubble, borderRadius: 20, paddingVertical: 10, paddingHorizontal: 14 },
-  time: { alignSelf: 'center', fontFamily: fonts.regular, fontSize: 11.5, lineHeight: 17 },
-  task: { alignSelf: 'stretch', backgroundColor: tokens.agentBubble, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 14, gap: 8 },
-  t1: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  ic: { width: 30, height: 30, borderRadius: 8, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
+  me: { alignSelf: 'flex-end', maxWidth: '78%', backgroundColor: tokens.myBubble, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 16 },
+  agent: { alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: tokens.agentBubble, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 16 },
+  time: { alignSelf: 'center', fontFamily: fonts.regular, fontSize: 12, lineHeight: 17 },
+  task: { alignSelf: 'stretch', backgroundColor: tokens.agentBubble, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 16, gap: 8 },
+  t1: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  ic: { width: 30, height: 30, borderRadius: 6, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
   taskTitle: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 21 },
   taskSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   taskBody: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
-  wbtn: { height: 38, borderRadius: 19, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
+  wbtn: { height: 38, borderRadius: 8, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
   wbtnText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
-  steps: { gap: uc(7), marginBottom: uc(10) },
+  steps: { gap: uc(8), marginBottom: uc(8) },
   // 시안 .step: 13 중간 굵기, 진행 중은 청록
-  step: { flexDirection: 'row', alignItems: 'center', gap: uc(6) },
+  step: { flexDirection: 'row', alignItems: 'center', gap: uc(4) },
 });

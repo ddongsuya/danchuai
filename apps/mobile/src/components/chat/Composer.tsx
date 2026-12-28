@@ -74,7 +74,7 @@ export function Composer({
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 14, backgroundColor: 'transparent' },
+  wrap: { paddingHorizontal: 16, backgroundColor: 'transparent' },
   box: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -82,8 +82,8 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingLeft: 12,
     paddingRight: 8,
-    borderRadius: 22,
-    backgroundColor: '#ffffff',
+    borderRadius: 20,
+    backgroundColor: tokens.surface,
     shadowColor: '#000',
     shadowOpacity: 0.08,
     shadowRadius: 8,
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   gap: { width: 2 },
-  btn: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  btn: { width: 32, height: 32, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   sendOn: { backgroundColor: tokens.primary },
   // input: 15px, 한 줄 44 안에 들어가게. 길어지면 다섯 줄까지
-  input: { flex: 1, fontFamily: fonts.regular, fontSize: 15, lineHeight: 20, color: tokens.text, minHeight: 44, maxHeight: 112, paddingTop: 12, paddingBottom: 12 },
+  input: { flex: 1, fontFamily: fonts.regular, fontSize: 16, lineHeight: 20, color: tokens.text, minHeight: 44, maxHeight: 112, paddingTop: 12, paddingBottom: 12 },
 });

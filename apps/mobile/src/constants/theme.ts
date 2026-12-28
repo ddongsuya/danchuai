@@ -1,68 +1,68 @@
-// Muse 시안 (2026-11-25, 사용자 승인 "좋아 전체 반영하자"). 시안: claude.ai/artifact/28gXYnuMwCfn2XP8uZJC7o
-// 색·크기는 시안 원본(muse-sian-source-1125/muse.css, m01~m15.html)의 값이다. 색은 이 파일에서만 정한다. 화면은 이름(tokens.ink 등)으로만 쓴다.
-// 파랑(primary) 하나가 허용·주 버튼·확인 필요에 쓰인다. 초록(ok)은 "연결됨"·"지켜보는 중" 점에만, 호박(wait)은 기한·기다림에만.
+// 색·글꼴·모서리는 단추 전체 공통 기준(오픈AI 디자인 시스템, 2026-12-28 사용자 선택). 원본: 단추 저장소 DESIGN.md "네 곳 공통 기준".
+// 화면 구성은 Muse 시안(2026-11-25 승인) 그대로다. 색은 이 파일에서만 정하고, 화면은 이름(tokens.ink 등)으로만 쓴다.
+// 무채색만 쓴다. 초록(ok)은 "연결됨"·"지켜보는 중"에만, 빨강(danger)은 실패에만.
 
 export const tokens = {
   /** 바탕 */
   bg: '#fdfdfd',
   /** 카드·확인 카드·탭 막대 */
-  surface: '#ffffff',
+  surface: '#fdfdfd',
   /** 설정 묶음·시트 바탕 */
-  group: '#f4f5f7',
+  group: '#f3f3f3',
   /** 칩·회색 버튼·뼈대 */
-  sunken: '#eeeff1',
-  /** 지금 고른 탭·서랍 줄·회색 버튼(muse.css #ececee) */
-  selected: '#ececee',
+  sunken: '#ececec',
+  /** 지금 고른 탭·서랍 줄·회색 버튼 */
+  selected: '#ececec',
   /** 줄 사이 선(--line) */
-  line: '#ececee',
-  border: '#e3e3e6',
-  borderInput: '#8a8b91',
-  text: '#121214',
+  line: '#e6e6e6',
+  border: '#e6e6e6',
+  borderInput: '#8a8a8a',
+  text: '#0d0d0d',
   /** 본문 보조(--sub) */
-  sub: '#3a3a3e',
-  /** 안내 한 줄(#55555a) */
-  note: '#55555a',
-  muted: '#6e6e73',
-  faint: '#6e6e73',
+  sub: '#2b2b2b',
+  /** 안내 한 줄 */
+  note: '#5d5d5d',
+  muted: '#5d5d5d',
+  faint: '#6b6b6b',
   /** 체크칸·점 세 개 */
-  icon2: '#9a9aa0',
+  icon2: '#8a8a8a',
   /** 두 칸·다섯 칸 전환 바탕과 고른 칸 */
-  seg: '#f6f6f7',
-  segOn: '#e6e6e9',
+  seg: '#f3f3f3',
+  segOn: '#e6e6e6',
   /** 고른 캐릭터 칸 */
-  pickBg: '#eef3fe',
+  pickBg: '#f3f3f3',
   /** 소식·맡길 일 색 칸 */
-  tintBlue: '#e6f0ff',
-  tintYellow: '#fff3dd',
-  tintPurple: '#efe9ff',
-  tintGreen: '#e7f6ec',
+  tintBlue: '#ececec',
+  tintYellow: '#ececec',
+  tintPurple: '#ececec',
+  tintGreen: '#e3f0e8',
   /** 비서 활동 기록 동그라미 */
-  logIcon: '#7e7f9a',
+  logIcon: '#5d5d5d',
   /** 설정·권한 시트 뒤 */
-  backdrop: '#c9c9c9',
-  ink: '#121214',
-  onInk: '#ffffff',
+  backdrop: '#cbcbcb',
+  ink: '#0d0d0d',
+  onInk: '#fdfdfd',
   /** 비서 말풍선 */
-  agentBubble: '#e8e8ea',
+  agentBubble: '#ececec',
   /** 내 말풍선 */
-  myBubble: '#b2d5ff',
+  myBubble: '#0d0d0d',
   /** 허용·주 버튼 */
-  primary: '#0447d6',
-  onPrimary: '#ffffff',
+  primary: '#0d0d0d',
+  onPrimary: '#fdfdfd',
   /** 링크 */
-  link: '#2862cd',
-  /** 일하는 중·확인 필요(Muse 파랑과 같은 색) */
-  accent: '#0447d6',
-  accentSoft: '#e4ecfd',
+  link: '#0d0d0d',
+  /** 일하는 중·확인 필요 */
+  accent: '#0d0d0d',
+  accentSoft: '#ececec',
   /** 연결됨·지켜보는 중 점 */
-  ok: '#2f9e57',
-  okSoft: '#e3f4ea',
-  wait: '#8a5a00',
-  waitSoft: '#fbf0d9',
-  danger: '#d93a3a',
-  scrim: 'rgba(18, 18, 20, 0.04)',
+  ok: '#2c6a4c',
+  okSoft: '#e3f0e8',
+  wait: '#0d0d0d',
+  waitSoft: '#ececec',
+  danger: '#a3382c',
+  scrim: 'rgba(18,18,18, 0.04)',
   /** 시트·서랍 뒤를 어둡게 하는 막 */
-  overlay: 'rgba(18, 18, 20, 0.32)',
+  overlay: 'rgba(18,18,18, 0.32)',
 } as const;
 
 /**
@@ -77,56 +77,56 @@ export const CHAT_SCALE = 1;
 export const uc = (px: number) => Math.round(px * CHAT_SCALE * 10) / 10;
 
 
-/** 원티드 산스(OFL). assets/fonts/OFL.txt */
+/** Pretendard(OFL). assets/fonts/OFL.txt */
 export const fonts = {
-  regular: 'WantedSans-Regular',
-  medium: 'WantedSans-Medium',
-  semibold: 'WantedSans-SemiBold',
-  bold: 'WantedSans-Bold',
+  regular: 'Pretendard-Regular',
+  medium: 'Pretendard-Medium',
+  semibold: 'Pretendard-SemiBold',
+  bold: 'Pretendard-Bold',
 } as const;
 
-/** 버튼·칩은 알약, 카드 20, 카드 안 상자 12, 승인 카드 28 */
-export const radius = { inner: u(12), card: u(20), approval: u(28), bubble: u(20), pill: 999 } as const;
+/** 버튼·입력 8, 카드 12, 승인 카드·시트 16, 칩·상태만 알약 */
+export const radius = { inner: u(8), card: u(12), approval: u(16), bubble: u(20), pill: 999 } as const;
 export const space = { xs: u(4), sm: u(8), md: u(12), lg: u(16), xl: u(20), xxl: u(24) } as const;
 
 export const type = {
-  title: { fontFamily: fonts.bold, fontSize: u(26), lineHeight: u(32), letterSpacing: u(-0.5) },
+  title: { fontFamily: fonts.bold, fontSize: u(28), lineHeight: u(32), letterSpacing: u(-0.5) },
   /** 시안 t22: 두 줄 제목(동의 화면) */
   title2: { fontFamily: fonts.bold, fontSize: u(22), lineHeight: u(30), letterSpacing: u(-0.4) },
   heading: { fontFamily: fonts.bold, fontSize: u(18), lineHeight: u(24), letterSpacing: u(-0.2) },
   nav: { fontFamily: fonts.semibold, fontSize: u(16), lineHeight: u(22) },
   agent: { fontFamily: fonts.regular, fontSize: u(16), lineHeight: u(27) },
-  body: { fontFamily: fonts.regular, fontSize: u(15), lineHeight: u(23) },
-  label: { fontFamily: fonts.semibold, fontSize: u(15), lineHeight: u(20) },
+  body: { fontFamily: fonts.regular, fontSize: u(16), lineHeight: u(23) },
+  label: { fontFamily: fonts.semibold, fontSize: u(16), lineHeight: u(20) },
   small: { fontFamily: fonts.regular, fontSize: u(14), lineHeight: u(20) },
   caption: { fontFamily: fonts.medium, fontSize: u(13), lineHeight: u(18) },
   /** 대화 화면: 비서 글, 내 말풍선, 작은 글, 단계·보조 글, 라벨, 비서 홈 제목 */
-  chatAgent: { fontFamily: fonts.regular, fontSize: uc(15), lineHeight: uc(24) },
-  chatBody: { fontFamily: fonts.regular, fontSize: uc(15), lineHeight: uc(22) },
-  chatSmall: { fontFamily: fonts.regular, fontSize: uc(13.5), lineHeight: uc(19) },
+  chatAgent: { fontFamily: fonts.regular, fontSize: uc(16), lineHeight: uc(24) },
+  chatBody: { fontFamily: fonts.regular, fontSize: uc(16), lineHeight: uc(22) },
+  chatSmall: { fontFamily: fonts.regular, fontSize: uc(13), lineHeight: uc(19) },
   chatCaption: { fontFamily: fonts.medium, fontSize: uc(12), lineHeight: uc(17) },
   chatLabel: { fontFamily: fonts.semibold, fontSize: uc(14), lineHeight: uc(19) },
-  chatTitle: { fontFamily: fonts.bold, fontSize: uc(20), lineHeight: uc(27), letterSpacing: uc(-0.3) },
+  chatTitle: { fontFamily: fonts.bold, fontSize: uc(22), lineHeight: uc(27), letterSpacing: uc(-0.3) },
   /** Muse 탭 화면: 큰 제목, 줄 제목, 줄 본문, 작은 글, 머리 이름·상태 */
-  museTitle: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 32, letterSpacing: -0.4 },
-  museHead: { fontFamily: fonts.bold, fontSize: 17, lineHeight: 24, letterSpacing: -0.2 },
+  museTitle: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 32, letterSpacing: -0.4 },
+  museHead: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 24, letterSpacing: -0.2 },
   museRow: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 23, letterSpacing: -0.1 },
-  museBody: { fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 22 },
+  museBody: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22 },
   museSmall: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19 },
-  museName: { fontFamily: fonts.bold, fontSize: 12.5, lineHeight: 16 },
-  museStatus: { fontFamily: fonts.medium, fontSize: 11.5, lineHeight: 15 },
+  museName: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 16 },
+  museStatus: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 15 },
   /** 시안 원본 글자(muse.css): 쪽 제목 22, 시트 제목 20, 소식 제목 15, 본문 13.5, 말풍선 14.5 */
   mH1: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 30, letterSpacing: -0.4 },
-  mSheet: { fontFamily: fonts.semibold, fontSize: 20, lineHeight: 27, letterSpacing: -0.3 },
-  mBubble: { fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 21.75 },
-  mPost: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20.25 },
-  mPostBody: { fontFamily: fonts.regular, fontSize: 13.5, lineHeight: 20.25 },
-  mItem: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22.5 },
+  mSheet: { fontFamily: fonts.semibold, fontSize: 22, lineHeight: 27, letterSpacing: -0.3 },
+  mBubble: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21.75 },
+  mPost: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 20.25 },
+  mPostBody: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 20.25 },
+  mItem: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22.5 },
   mItemSub: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18.85 },
-  mBody: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22.5 },
-  mSmall: { fontFamily: fonts.regular, fontSize: 12.5, lineHeight: 17.5 },
+  mBody: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22.5 },
+  mSmall: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17.5 },
   /** 화면에 하나만 두는 상태 숫자(제출 2/4곳, 3일 남음) */
-  stat: { fontFamily: fonts.bold, fontSize: u(32), lineHeight: u(38), letterSpacing: u(-0.6) },
+  stat: { fontFamily: fonts.bold, fontSize: u(36), lineHeight: u(38), letterSpacing: u(-0.6) },
 } as const;
 
 /**

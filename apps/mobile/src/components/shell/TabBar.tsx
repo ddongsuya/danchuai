@@ -76,21 +76,21 @@ export function TabBar({ state, emitter, navigateToTab, insets, unread }: Bottom
 
 const styles = StyleSheet.create({
   // .tabs: 좌우 14, 아래 20, 높이 56, 흰 알약, 그림자 0 2 12 8%. 입력창(.comp)은 탭 막대 10 위
-  wrap: { paddingHorizontal: 14, paddingTop: 10, backgroundColor: tokens.bg },
+  wrap: { paddingHorizontal: 16, paddingTop: 8, backgroundColor: tokens.bg },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
     height: 56,
-    paddingHorizontal: 6,
-    borderRadius: 28,
-    backgroundColor: '#ffffff',
+    paddingHorizontal: 8,
+    borderRadius: 20,
+    backgroundColor: tokens.surface,
     shadowColor: '#000',
     shadowOpacity: 0.08,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  item: { flex: 1, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  item: { flex: 1, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: tokens.selected },
-  dot: { position: 'absolute', top: 9, right: '28%', width: 7, height: 7, borderRadius: 4, backgroundColor: tokens.primary },
+  dot: { position: 'absolute', top: 9, right: '28%', width: 7, height: 7, borderRadius: 999, backgroundColor: tokens.primary },
 });

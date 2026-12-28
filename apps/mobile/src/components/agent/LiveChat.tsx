@@ -433,7 +433,7 @@ export function ErrorLine({ label, onRetry }: { label: string; onRetry?: () => v
 
 const styles = StyleSheet.create({
   next: { flexDirection: 'row', gap: space.sm },
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, padding: space.lg, gap: u(6) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, padding: space.lg, gap: u(4) },
   act: { marginTop: space.md },
   row: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   msg: { marginTop: space.sm, paddingTop: space.sm, borderTopWidth: 1, borderTopColor: tokens.border },
