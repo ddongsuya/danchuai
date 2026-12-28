@@ -55,5 +55,5 @@ export function SourcesSheet({ sources, onClose }: { sources: SourceItem[] | nul
 const styles = StyleSheet.create({
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   src: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(60), paddingVertical: space.md },
-  quote: { marginBottom: space.md, paddingVertical: u(10), paddingHorizontal: u(12), borderRadius: u(10), backgroundColor: tokens.sunken },
+  quote: { marginBottom: space.md, paddingVertical: u(8), paddingHorizontal: u(12), borderRadius: u(10), backgroundColor: tokens.sunken },
 });

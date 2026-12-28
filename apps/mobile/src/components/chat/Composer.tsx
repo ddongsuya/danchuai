@@ -74,7 +74,7 @@ export function Composer({
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 14, backgroundColor: 'transparent' },
+  wrap: { paddingHorizontal: 16, backgroundColor: 'transparent' },
   box: {
     flexDirection: 'row',
     alignItems: 'center',

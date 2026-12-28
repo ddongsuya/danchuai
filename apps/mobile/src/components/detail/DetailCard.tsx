@@ -439,16 +439,16 @@ const REVISE_REFUSED: Record<string, string> = {
 };
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(14), gap: u(8) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(12), gap: u(8) },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: u(5), gap: space.md },
-  line: { borderTopWidth: 1, borderTopColor: tokens.border, paddingTop: u(9) },
+  row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: u(4), gap: space.md },
+  line: { borderTopWidth: 1, borderTopColor: tokens.border, paddingTop: u(8) },
   k: { width: u(96) },
-  note: { flexDirection: 'row', alignItems: 'center', gap: u(6) },
+  note: { flexDirection: 'row', alignItems: 'center', gap: u(4) },
   label: { fontFamily: fonts.semibold, marginBottom: space.xs },
   option: { flexDirection: 'row', alignItems: 'center', minHeight: u(52), borderTopWidth: 1, borderTopColor: tokens.border, gap: space.md },
-  opts: { flexDirection: 'row', flexWrap: 'wrap', gap: u(6), paddingBottom: space.md },
-  pill: { paddingHorizontal: u(12), paddingVertical: u(7), borderRadius: radius.pill, borderWidth: 1, borderColor: tokens.border },
+  opts: { flexDirection: 'row', flexWrap: 'wrap', gap: u(4), paddingBottom: space.md },
+  pill: { paddingHorizontal: u(12), paddingVertical: u(8), borderRadius: radius.pill, borderWidth: 1, borderColor: tokens.border },
   pillOn: { backgroundColor: tokens.ink, borderColor: tokens.ink },
   multi: { height: u(96), paddingTop: space.md, textAlignVertical: 'top' },
 });

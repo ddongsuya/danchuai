@@ -183,7 +183,7 @@ function RecordBody({ onClose, onTranscript }: { onClose: () => void; onTranscri
 }
 
 const styles = StyleSheet.create({
-  live: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: u(10), paddingVertical: space.lg },
+  live: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: u(8), paddingVertical: space.lg },
   dot: { width: u(10), height: u(10), borderRadius: 999, backgroundColor: tokens.danger },
   picked: { paddingVertical: space.md },
 });

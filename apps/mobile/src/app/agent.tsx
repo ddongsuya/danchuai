@@ -113,7 +113,7 @@ export function AgentProfileView({ role, character, live, data, error, onRetry, 
         {error ? (
           <StateView tone="error" title={error} actions={<Button title="다시 시도" kind="soft" tall onPress={onRetry} />} />
         ) : !data ? (
-          <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 14 }}>
+          <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 12 }}>
             {[0, 1, 2].map((i) => (
               <View key={i} style={styles.bone} />
             ))}
@@ -169,14 +169,14 @@ function Activity({ role, data, now }: { role: AgentRole; data: ProfileData; now
   return (
     <>
       {days.map((d, i) => (
-        <View key={d.day} style={i > 0 && { marginTop: 14 }}>
+        <View key={d.day} style={i > 0 && { marginTop: 12 }}>
           <Txt style={styles.day} accessibilityRole="header">
             {d.day}
           </Txt>
           {d.rows.map((r) => (
             <Press key={r.id} label={`${r.title}, ${r.line}`} disabled={!r.href} onPress={() => r.href && router.push(r.href)} style={styles.log}>
               <View style={styles.logIc}>
-                <MIcon name="library" size={16} color="#ffffff" />
+                <MIcon name="library" size={16} color={tokens.onInk} />
               </View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Txt style={styles.logTitle}>{r.title}</Txt>
@@ -237,7 +237,7 @@ function Check({ role, sent, now }: { role: AgentRole; sent: SentItem[]; now?: D
       </Txt>
       {done.length ? (
         done.map((s) => (
-          <View key={s.id} style={[styles.checkRow, { marginBottom: 14 }]}>
+          <View key={s.id} style={[styles.checkRow, { marginBottom: 12 }]}>
             <MIcon name="doc" />
             <View style={{ flex: 1 }}>
               <Txt style={styles.checkTitle}>{sentLabel(s.action)}</Txt>
@@ -305,28 +305,28 @@ function Identity({ role, name }: { role: AgentRole; name: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
   // 닫기·공유: 좌우 14, 위 20
-  top: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 20, height: 62 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 20, height: 62 },
   // 캐릭터 덩어리: 위 44부터, 사이 8
-  hero: { alignItems: 'center', gap: 8, marginTop: -18 },
+  hero: { alignItems: 'center', gap: 8, marginTop: -16 },
   face: { position: 'relative' },
   pen: { position: 'absolute', right: -2, bottom: 2, width: 26, height: 26, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
   name: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 28, color: tokens.text },
-  stateRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  stateRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   state: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 20 },
   okDot: { width: 12, height: 12, borderRadius: 999, backgroundColor: tokens.ok },
-  segWrap: { paddingHorizontal: 14, marginTop: 18 },
+  segWrap: { paddingHorizontal: 16, marginTop: 16 },
   body: { paddingHorizontal: 16, paddingBottom: 32 },
-  bone: { height: 46, borderRadius: 10, backgroundColor: tokens.sunken },
+  bone: { height: 46, borderRadius: 8, backgroundColor: tokens.sunken },
   day: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22, marginBottom: 4 },
-  log: { flexDirection: 'row', gap: 12, paddingVertical: 10, alignItems: 'flex-start' },
+  log: { flexDirection: 'row', gap: 12, paddingVertical: 8, alignItems: 'flex-start' },
   logIc: { width: 34, height: 34, borderRadius: 999, backgroundColor: tokens.logIcon, alignItems: 'center', justifyContent: 'center' },
   logTitle: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 21 },
   logSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17.5 },
-  badDot: { width: 7, height: 7, borderRadius: 999, backgroundColor: tokens.danger, marginTop: 6 },
+  badDot: { width: 7, height: 7, borderRadius: 999, backgroundColor: tokens.danger, marginTop: 4 },
   checkRow: { flexDirection: 'row', gap: 12 },
   checkTitle: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 21 },
   histSub: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19 },
-  see: { marginTop: 10, height: 42, borderRadius: 999, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
+  see: { marginTop: 8, height: 42, borderRadius: 8, backgroundColor: tokens.primary, alignItems: 'center', justifyContent: 'center' },
   seeText: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
   doc: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingVertical: 12 },
   grp: { backgroundColor: tokens.group },

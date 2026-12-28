@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: uc(4),
     height: uc(36),
-    paddingHorizontal: uc(14),
+    paddingHorizontal: uc(16),
     borderRadius: uc(14),
     borderBottomLeftRadius: uc(6),
     backgroundColor: tokens.agentBubble,

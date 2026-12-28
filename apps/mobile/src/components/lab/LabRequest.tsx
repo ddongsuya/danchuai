@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   kv: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, minHeight: u(52) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  sum: { marginHorizontal: space.md, marginBottom: space.md, padding: space.md, borderRadius: radius.inner, backgroundColor: tokens.sunken, gap: u(6) },
+  sum: { marginHorizontal: space.md, marginBottom: space.md, padding: space.md, borderRadius: radius.inner, backgroundColor: tokens.sunken, gap: u(4) },
   ln: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   body: { paddingHorizontal: space.lg, paddingBottom: space.lg },
 });

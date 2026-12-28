@@ -1,68 +1,68 @@
-// Muse 시안 (2026-11-25, 사용자 승인 "좋아 전체 반영하자"). 시안: claude.ai/artifact/28gXYnuMwCfn2XP8uZJC7o
-// 색·크기는 시안 원본(muse-sian-source-1125/muse.css, m01~m15.html)의 값이다. 색은 이 파일에서만 정한다. 화면은 이름(tokens.ink 등)으로만 쓴다.
-// 파랑(primary) 하나가 허용·주 버튼·확인 필요에 쓰인다. 초록(ok)은 "연결됨"·"지켜보는 중" 점에만, 호박(wait)은 기한·기다림에만.
+// 색·글꼴·모서리는 단추 전체 공통 기준(오픈AI 디자인 시스템, 2026-12-28 사용자 선택). 원본: 단추 저장소 DESIGN.md "네 곳 공통 기준".
+// 화면 구성은 Muse 시안(2026-11-25 승인) 그대로다. 색은 이 파일에서만 정하고, 화면은 이름(tokens.ink 등)으로만 쓴다.
+// 무채색만 쓴다. 초록(ok)은 "연결됨"·"지켜보는 중"에만, 빨강(danger)은 실패에만.
 
 export const tokens = {
   /** 바탕 */
-  bg: '#fdfdfb',
+  bg: '#fdfdfd',
   /** 카드·확인 카드·탭 막대 */
-  surface: '#fdfdfb',
+  surface: '#fdfdfd',
   /** 설정 묶음·시트 바탕 */
-  group: '#ecece8',
+  group: '#f3f3f3',
   /** 칩·회색 버튼·뼈대 */
-  sunken: '#ecece8',
-  /** 지금 고른 탭·서랍 줄·회색 버튼(muse.css #ececee) */
-  selected: '#ecece8',
+  sunken: '#ececec',
+  /** 지금 고른 탭·서랍 줄·회색 버튼 */
+  selected: '#ececec',
   /** 줄 사이 선(--line) */
-  line: '#e4e4de',
-  border: '#e4e4de',
-  borderInput: '#8a8a82',
-  text: '#1b1b19',
+  line: '#e6e6e6',
+  border: '#e6e6e6',
+  borderInput: '#8a8a8a',
+  text: '#0d0d0d',
   /** 본문 보조(--sub) */
-  sub: '#33332f',
-  /** 안내 한 줄(#55555a) */
-  note: '#5f5f58',
-  muted: '#5f5f58',
-  faint: '#6a6a63',
+  sub: '#2b2b2b',
+  /** 안내 한 줄 */
+  note: '#5d5d5d',
+  muted: '#5d5d5d',
+  faint: '#6b6b6b',
   /** 체크칸·점 세 개 */
-  icon2: '#8a8a82',
+  icon2: '#8a8a8a',
   /** 두 칸·다섯 칸 전환 바탕과 고른 칸 */
-  seg: '#f3f3ef',
-  segOn: '#e4e4de',
+  seg: '#f3f3f3',
+  segOn: '#e6e6e6',
   /** 고른 캐릭터 칸 */
-  pickBg: '#f3f3ef',
+  pickBg: '#f3f3f3',
   /** 소식·맡길 일 색 칸 */
-  tintBlue: '#ecece8',
-  tintYellow: '#ecece8',
-  tintPurple: '#ecece8',
+  tintBlue: '#ececec',
+  tintYellow: '#ececec',
+  tintPurple: '#ececec',
   tintGreen: '#e3f0e8',
   /** 비서 활동 기록 동그라미 */
-  logIcon: '#5f5f58',
+  logIcon: '#5d5d5d',
   /** 설정·권한 시트 뒤 */
-  backdrop: '#cbcbc6',
-  ink: '#1b1b19',
-  onInk: '#fdfdfb',
+  backdrop: '#cbcbcb',
+  ink: '#0d0d0d',
+  onInk: '#fdfdfd',
   /** 비서 말풍선 */
-  agentBubble: '#ecece8',
+  agentBubble: '#ececec',
   /** 내 말풍선 */
-  myBubble: '#1b1b19',
+  myBubble: '#0d0d0d',
   /** 허용·주 버튼 */
-  primary: '#1b1b19',
-  onPrimary: '#fdfdfb',
+  primary: '#0d0d0d',
+  onPrimary: '#fdfdfd',
   /** 링크 */
-  link: '#1b1b19',
-  /** 일하는 중·확인 필요(Muse 파랑과 같은 색) */
-  accent: '#1b1b19',
-  accentSoft: '#ecece8',
+  link: '#0d0d0d',
+  /** 일하는 중·확인 필요 */
+  accent: '#0d0d0d',
+  accentSoft: '#ececec',
   /** 연결됨·지켜보는 중 점 */
   ok: '#2c6a4c',
   okSoft: '#e3f0e8',
-  wait: '#1b1b19',
-  waitSoft: '#ecece8',
+  wait: '#0d0d0d',
+  waitSoft: '#ececec',
   danger: '#a3382c',
-  scrim: 'rgba(18, 18, 20, 0.04)',
+  scrim: 'rgba(18,18,18, 0.04)',
   /** 시트·서랍 뒤를 어둡게 하는 막 */
-  overlay: 'rgba(18, 18, 20, 0.32)',
+  overlay: 'rgba(18,18,18, 0.32)',
 } as const;
 
 /**
@@ -77,7 +77,7 @@ export const CHAT_SCALE = 1;
 export const uc = (px: number) => Math.round(px * CHAT_SCALE * 10) / 10;
 
 
-/** 원티드 산스(OFL). assets/fonts/OFL.txt */
+/** Pretendard(OFL). assets/fonts/OFL.txt */
 export const fonts = {
   regular: 'Pretendard-Regular',
   medium: 'Pretendard-Medium',
@@ -85,8 +85,8 @@ export const fonts = {
   bold: 'Pretendard-Bold',
 } as const;
 
-/** 버튼·칩은 알약, 카드 20, 카드 안 상자 12, 승인 카드 28 */
-export const radius = { inner: u(10), card: u(14), approval: u(20), bubble: u(20), pill: 999 } as const;
+/** 버튼·입력 8, 카드 12, 승인 카드·시트 16, 칩·상태만 알약 */
+export const radius = { inner: u(8), card: u(12), approval: u(16), bubble: u(20), pill: 999 } as const;
 export const space = { xs: u(4), sm: u(8), md: u(12), lg: u(16), xl: u(20), xxl: u(24) } as const;
 
 export const type = {

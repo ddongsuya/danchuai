@@ -253,10 +253,10 @@ function Picker({ field, choices, onClose, onPick }: { field: Ask; choices: Send
 }
 
 const styles = StyleSheet.create({
-  rows: { paddingHorizontal: 14, paddingVertical: 4 },
+  rows: { paddingHorizontal: 16, paddingVertical: 4 },
   center: { textAlign: 'center' },
   // 시안 .kv: 이름표 88, 간격 12, 위아래 9, 값은 보통 굵기, 줄 사이에만 선
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: u(9) },
+  row: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingVertical: u(8) },
   line: { borderTopWidth: 1, borderTopColor: tokens.line },
   label: { width: u(80) },
   value: { flex: 1 },

@@ -1,4 +1,4 @@
-// 설정 시트(시안 원본 m12): 대화 위로 덮는 #f4f5f7 판, 오른쪽 위 흰 닫기 원, "설정" 24 굵게,
+// 설정 시트(시안 원본 m12): 대화 위로 덮는 #f5f5f5 판, 오른쪽 위 흰 닫기 원, "설정" 24 굵게,
 // 사용량 묶음(이번 달 사용량 %, 초기화 날짜, 6px 막대, 요금제 보기), 흰 묶음 목록.
 // 앱에 있는 곳만 둔다: 비서 캐릭터·권한 / 계정 / (시연 모드만) 화면 바꾸기. 사용량은 서버가 계산한 값 그대로.
 import { router, type Href } from 'expo-router';
@@ -101,8 +101,8 @@ export function SettingsBody({ usage, role, demo, onClose, onSwitchRole }: { usa
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', justifyContent: 'flex-end' },
-  title: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 32, marginTop: 2, marginHorizontal: 4, marginBottom: 14, color: tokens.text },
-  usage: { paddingTop: 14, paddingHorizontal: 14, paddingBottom: 12, marginBottom: 12 },
+  title: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 32, marginTop: 2, marginHorizontal: 4, marginBottom: 12, color: tokens.text },
+  usage: { paddingTop: 12, paddingHorizontal: 16, paddingBottom: 12, marginBottom: 12 },
   usageHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   plan: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22, color: tokens.text },
   small: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },

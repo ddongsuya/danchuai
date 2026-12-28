@@ -26,5 +26,5 @@ export function Chip({ label, kind = 'mute', icon }: { label: string; kind?: Chi
 }
 
 const styles = StyleSheet.create({
-  chip: { height: u(26), paddingHorizontal: u(10), borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', gap: u(5), alignSelf: 'flex-start' },
+  chip: { height: u(26), paddingHorizontal: u(12), borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', gap: u(4), alignSelf: 'flex-start' },
 });

@@ -48,7 +48,7 @@ export function LibraryView({ role, rows, error, onRetry, now }: { role: AgentRo
         </CircleButton>
       }
     >
-      <View style={{ marginBottom: 10 }}>
+      <View style={{ marginBottom: 8 }}>
         <Seg2
           items={[
             { key: 'made' as Pane, label: '결과물' },
@@ -63,7 +63,7 @@ export function LibraryView({ role, rows, error, onRetry, now }: { role: AgentRo
       ) : error ? (
         <StateView tone="error" title={error} actions={<Button title="다시 시도" kind="soft" tall onPress={onRetry} />} />
       ) : rows === null ? (
-        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 14, paddingVertical: 12 }}>
+        <View accessibilityLabel="불러오는 중이에요" accessibilityRole="progressbar" style={{ gap: 12, paddingVertical: 12 }}>
           {[0, 1, 2].map((i) => (
             <View key={i} style={styles.bone} />
           ))}
@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
   name: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 22.5 },
   sub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   foot: { marginTop: 28, textAlign: 'center', fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
-  bone: { height: 40, borderRadius: 10, backgroundColor: tokens.sunken },
+  bone: { height: 40, borderRadius: 8, backgroundColor: tokens.sunken },
 });

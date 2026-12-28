@@ -55,7 +55,7 @@ export function ApprovalCard({ title, recipients, body, attachment, hideRequeste
 }
 
 const styles = StyleSheet.create({
-  body: { padding: 14, gap: 8 },
+  body: { padding: 12, gap: 8 },
   text: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22, color: tokens.text },
   attach: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
 });

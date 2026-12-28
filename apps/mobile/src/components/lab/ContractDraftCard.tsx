@@ -98,8 +98,8 @@ export function ContractDraftCard({ no, initial }: { no: string; initial?: Contr
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(14), gap: u(6) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(12), gap: u(4) },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  row: { flexDirection: 'row', alignItems: 'center', gap: u(6) },
-  actions: { gap: u(2), marginTop: u(6) },
+  row: { flexDirection: 'row', alignItems: 'center', gap: u(4) },
+  actions: { gap: u(2), marginTop: u(4) },
 });

@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(44) },
   flip: { transform: [{ rotate: '180deg' }] },
-  more: { gap: u(6), paddingTop: space.sm },
+  more: { gap: u(4), paddingTop: space.sm },
   row: { flexDirection: 'row', gap: space.md },
   k: { width: u(64) },
   link: { textDecorationLine: 'underline', marginTop: space.xs },

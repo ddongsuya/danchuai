@@ -128,7 +128,7 @@ export function DocThumb({ name, lines }: { name: string; lines: [string, string
     <View style={styles.thumb} accessible accessibilityLabel={`${name}, ${lines.map(([k, v]) => `${k} ${v}`).join(', ')}`}>
       <View style={styles.bar} />
       <Txt style={styles.thumbName}>{name}</Txt>
-      <View style={{ gap: 5 }}>
+      <View style={{ gap: 4 }}>
         {lines.map(([k, v], i) => (
           <View key={`${k}${i}`} style={styles.thumbRow}>
             <Txt style={styles.thumbText} color={tokens.note} numberOfLines={1}>
@@ -145,26 +145,26 @@ export function DocThumb({ name, lines }: { name: string; lines: [string, string
 }
 
 const styles = StyleSheet.create({
-  card: { alignSelf: 'stretch', backgroundColor: tokens.surface, borderRadius: 20, padding: 16, gap: 12, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 1 }, elevation: 3 },
-  head: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  card: { alignSelf: 'stretch', backgroundColor: tokens.surface, borderRadius: 16, padding: 16, gap: 12, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 1 }, elevation: 3 },
+  head: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
   title: { flex: 1, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 21, color: tokens.text },
   note: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
-  preview: { minHeight: 150, borderRadius: 14, backgroundColor: tokens.group, borderWidth: 1, borderColor: tokens.line, overflow: 'hidden' },
-  see: { position: 'absolute', right: 10, bottom: 10, backgroundColor: tokens.surface, borderRadius: 20, paddingVertical: 4, paddingHorizontal: 10, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
+  preview: { minHeight: 150, borderRadius: 12, backgroundColor: tokens.group, borderWidth: 1, borderColor: tokens.line, overflow: 'hidden' },
+  see: { position: 'absolute', right: 10, bottom: 10, backgroundColor: tokens.surface, borderRadius: 8, paddingVertical: 4, paddingHorizontal: 12, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
   seeText: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 17 },
-  recipient: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: tokens.group, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12 },
+  recipient: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: tokens.group, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12 },
   rIc: { width: 30, height: 30, borderRadius: 6, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center' },
   rTitle: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
   rSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   total: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  totalLabel: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  totalLabel: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   totalText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22, color: tokens.text },
   info: { width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
   issue: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19 },
   foot: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, textAlign: 'center' },
-  thumb: { paddingTop: 14, paddingHorizontal: 16, paddingBottom: 40 },
+  thumb: { paddingTop: 12, paddingHorizontal: 16, paddingBottom: 40 },
   bar: { height: 10, borderRadius: 6, backgroundColor: tokens.primary, opacity: 0.85 },
-  thumbName: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16, marginTop: 10, marginBottom: 6, color: tokens.text },
+  thumbName: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16, marginTop: 8, marginBottom: 4, color: tokens.text },
   thumbRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   thumbText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 13 },
 });

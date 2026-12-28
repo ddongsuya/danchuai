@@ -82,8 +82,8 @@ export function RunsView({ items, error, onRetry, onUndone }: { items: AssistRun
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  content: { paddingHorizontal: space.xl, paddingTop: u(6), paddingBottom: space.xl, gap: space.md },
+  content: { paddingHorizontal: space.xl, paddingTop: u(4), paddingBottom: space.xl, gap: space.md },
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(60), paddingVertical: u(10) },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(60), paddingVertical: u(8) },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
 });

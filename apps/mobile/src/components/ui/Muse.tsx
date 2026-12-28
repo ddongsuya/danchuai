@@ -22,7 +22,7 @@ export type PicTone = keyof typeof PIC;
 /** .h1: 22 굵게, 자간 -0.4, 아래 10 */
 export function H1({ children }: { children: string }) {
   return (
-    <Txt variant="mH1" accessibilityRole="header" style={{ marginHorizontal: 2, marginBottom: 10 }}>
+    <Txt variant="mH1" accessibilityRole="header" style={{ marginHorizontal: 2, marginBottom: 8 }}>
       {children}
     </Txt>
   );
@@ -36,7 +36,7 @@ export function Post({ tone, icon, title, body, bodyMuted, last, onPress, label,
         <MIcon name={icon} size={17} color={PIC[tone].fg} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Txt variant="mPost" style={{ marginBottom: 3 }}>
+        <Txt variant="mPost" style={{ marginBottom: 4 }}>
           {title}
         </Txt>
         {body ? (
@@ -57,7 +57,7 @@ export function Post({ tone, icon, title, body, bodyMuted, last, onPress, label,
   );
 }
 
-/** 숫자 정보 상자(#f4f5f7, 반지름 12): 이름은 회색 왼쪽, 값은 오른쪽 */
+/** 숫자 정보 상자(#f5f5f5, 반지름 12): 이름은 회색 왼쪽, 값은 오른쪽 */
 export function InfoBox({ rows }: { rows: [string, string][] }) {
   return (
     <View style={s.info}>
@@ -125,7 +125,7 @@ export function GroupLabel({ children }: { children: string }) {
   );
 }
 
-/** .seg2: 두 칸 전환(#f6f6f7 바탕, 고른 칸은 흰 + 그림자) */
+/** .seg2: 두 칸 전환(#f6f6f6 바탕, 고른 칸은 흰 + 그림자) */
 export function Seg2<K extends string>({ items, value, onChange }: { items: { key: K; label: string }[]; value: K; onChange: (k: K) => void }) {
   return (
     <View style={s.seg} accessibilityRole="tablist">
@@ -141,7 +141,7 @@ export function Seg2<K extends string>({ items, value, onChange }: { items: { ke
   );
 }
 
-/** .seg5: 그림 다섯 칸 전환(고른 칸 #e6e6e9) */
+/** .seg5: 그림 다섯 칸 전환(고른 칸 #e6e6e6) */
 export function Seg5<K extends string>({ items, value, onChange }: { items: { key: K; label: string; icon: MIconName }[]; value: K; onChange: (k: K) => void }) {
   return (
     <View style={[s.seg, { marginVertical: 12 }]} accessibilityRole="tablist">
@@ -200,7 +200,7 @@ export function Item({ lead, title, sub, onMore, onPress, label }: { lead: React
   );
 }
 
-/** .chk: 20 체크칸(테두리 1.8 #9a9aa0, 반지름 5). 고르면 파랑 */
+/** .chk: 20 체크칸(테두리 1.8 #9a9a9a, 반지름 5). 고르면 파랑 */
 export function Chk({ on, onPress, label }: { on: boolean; onPress: () => void; label: string }) {
   return (
     <Press label={label} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={onPress} style={s.chkHit}>
@@ -277,37 +277,37 @@ const s = StyleSheet.create({
   pageBack: { position: 'absolute', left: 0, top: 0, width: 42, height: 42, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
   pageTitle: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
   pageFoot: { position: 'absolute', left: 16, right: 16 },
-  post: { flexDirection: 'row', gap: 12, paddingVertical: 14, paddingHorizontal: 2, borderBottomWidth: 1, borderBottomColor: tokens.line },
+  post: { flexDirection: 'row', gap: 12, paddingVertical: 12, paddingHorizontal: 2, borderBottomWidth: 1, borderBottomColor: tokens.line },
   noLine: { borderBottomWidth: 0 },
-  pic: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  info: { marginTop: 8, backgroundColor: tokens.group, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, gap: 4 },
+  pic: { width: 32, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  info: { marginTop: 8, backgroundColor: tokens.group, borderRadius: 8, paddingVertical: 8, paddingHorizontal: 12, gap: 4 },
   infoRow: { flexDirection: 'row', justifyContent: 'space-between' },
   infoText: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19.5 },
-  grp: { backgroundColor: tokens.surface, borderRadius: 14, overflow: 'hidden' },
-  li: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, paddingHorizontal: 14 },
+  grp: { backgroundColor: tokens.surface, borderRadius: 12, overflow: 'hidden' },
+  li: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 16 },
   liTop: { alignItems: 'flex-start' },
   liLine: { borderTopWidth: 1, borderTopColor: tokens.line },
   liSub: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   v: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
   vText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
-  gl: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18, marginTop: 18, marginBottom: 6, marginHorizontal: 6 },
+  gl: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 18, marginTop: 16, marginBottom: 4, marginHorizontal: 8 },
   seg: { flexDirection: 'row', backgroundColor: tokens.seg, borderRadius: 20, padding: 4 },
   segItem: { flex: 1, height: 34, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   seg2On: { backgroundColor: tokens.surface, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   seg5On: { backgroundColor: tokens.segOn },
   segText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20 },
-  sec: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 12, paddingHorizontal: 2, paddingBottom: 4 },
+  sec: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 12, paddingHorizontal: 2, paddingBottom: 4 },
   dot: { width: 8, height: 8, borderRadius: 999 },
   secText: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 21 },
-  item: { flexDirection: 'row', gap: 10, paddingVertical: 10, paddingHorizontal: 2 },
+  item: { flexDirection: 'row', gap: 8, paddingVertical: 8, paddingHorizontal: 2 },
   kebab: { width: 28, height: 28, marginLeft: 'auto', alignItems: 'center', justifyContent: 'center', marginTop: -2 },
   chkHit: { width: 24, height: 24, alignItems: 'flex-start', justifyContent: 'flex-start', paddingTop: 2 },
   chk: { width: 20, height: 20, borderWidth: 1.8, borderColor: tokens.icon2, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   chkOn: { backgroundColor: tokens.primary, borderColor: tokens.primary },
   b2: { flexDirection: 'row', gap: 8 },
-  b2Btn: { flex: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  b2Btn: { flex: 1, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   b2Text: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
   sheetWrap: { position: 'absolute', left: 8, right: 8, bottom: 8 },
-  sheet: { backgroundColor: tokens.surface, borderRadius: 20, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, gap: 12 },
+  sheet: { backgroundColor: tokens.surface, borderRadius: 16, paddingTop: 20, paddingHorizontal: 20, paddingBottom: 16, gap: 12 },
   full: { position: 'absolute', top: 44, left: 0, right: 0, bottom: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 16, paddingHorizontal: 16 },
 });

@@ -212,9 +212,9 @@ const styles = StyleSheet.create({
   bone: { height: u(16), borderRadius: radius.pill, backgroundColor: tokens.sunken },
   err: { flexDirection: 'row', alignItems: 'center', gap: u(8) },
   stat: { flexDirection: 'row', alignItems: 'baseline' },
-  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(11), paddingHorizontal: u(14), gap: space.md },
+  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(12), paddingHorizontal: u(16), gap: space.md },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
-  fact: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(6), gap: space.md },
+  fact: { flexDirection: 'row', alignItems: 'center', paddingVertical: u(4), gap: space.md },
   facts: { paddingTop: space.md, borderTopWidth: 1, borderTopColor: tokens.border },
   bar: { paddingHorizontal: space.md, paddingTop: space.sm, gap: space.xs },
 });

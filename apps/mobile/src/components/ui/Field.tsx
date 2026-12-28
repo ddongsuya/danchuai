@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
   input: { height: u(52), borderRadius: radius.inner, backgroundColor: tokens.surface, borderWidth: 1, borderColor: tokens.borderInput, paddingHorizontal: space.lg, fontFamily: fonts.regular, fontSize: u(16), color: tokens.text },
   focus: { borderWidth: 2, borderColor: tokens.ink, paddingHorizontal: space.lg - 1 },
   err: { borderWidth: 2, borderColor: tokens.danger, paddingHorizontal: space.lg - 1 },
-  msg: { flexDirection: 'row', gap: u(6), marginTop: space.sm },
+  msg: { flexDirection: 'row', gap: u(4), marginTop: space.sm },
 });

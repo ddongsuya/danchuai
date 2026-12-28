@@ -182,11 +182,11 @@ const styles = StyleSheet.create({
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: u(6),
+    gap: u(4),
     alignSelf: 'flex-start',
     maxWidth: '100%',
     height: u(36),
-    paddingHorizontal: u(14),
+    paddingHorizontal: u(16),
     borderRadius: radius.pill,
     backgroundColor: tokens.surface,
     borderWidth: 1,

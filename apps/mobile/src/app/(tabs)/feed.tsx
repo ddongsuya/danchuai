@@ -159,16 +159,16 @@ function Skeleton() {
 }
 
 const styles = StyleSheet.create({
-  // 지시문 알약: 높이 40, 테두리 #e3e3e6, 13.5 회색, 아래 4
-  ask: { height: 40, borderRadius: 999, borderWidth: 1, borderColor: tokens.border, justifyContent: 'center', paddingHorizontal: 14, marginBottom: 4 },
+  // 지시문 알약: 높이 40, 테두리 #e3e3e3, 13.5 회색, 아래 4
+  ask: { height: 40, borderRadius: 999, borderWidth: 1, borderColor: tokens.border, justifyContent: 'center', paddingHorizontal: 16, marginBottom: 4 },
   askInput: { fontFamily: fonts.regular, fontSize: 13, color: tokens.text, height: 38, paddingVertical: 0 },
   // .acts: 위 8, 12.5 회색, 사이 14, 시각은 오른쪽
-  acts: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 8 },
+  acts: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
   act: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24 },
   actText: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 18 },
   tm: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
   dot: { width: 6, height: 6, borderRadius: 999, backgroundColor: tokens.primary },
-  bones: { flexDirection: 'row', gap: 12, paddingVertical: 14, paddingHorizontal: 2 },
-  bonePic: { width: 32, height: 32, borderRadius: 10, backgroundColor: tokens.sunken },
+  bones: { flexDirection: 'row', gap: 12, paddingVertical: 12, paddingHorizontal: 2 },
+  bonePic: { width: 32, height: 32, borderRadius: 8, backgroundColor: tokens.sunken },
   bone: { height: 13, borderRadius: 999, backgroundColor: tokens.sunken },
 });

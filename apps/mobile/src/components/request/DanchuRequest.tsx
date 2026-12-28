@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
   k: { width: u(96) },
   facts: { paddingHorizontal: space.lg },
-  lab: { paddingVertical: u(14), paddingHorizontal: space.lg, gap: u(4) },
+  lab: { paddingVertical: u(12), paddingHorizontal: space.lg, gap: u(4) },
   labTop: { flexDirection: "row", alignItems: "center", gap: space.md },
   labName: {
     flex: 1,

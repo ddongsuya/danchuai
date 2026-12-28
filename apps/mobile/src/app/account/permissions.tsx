@@ -41,7 +41,7 @@ export function PermissionsView({ mode, cro = true, error, onMode }: { mode: Rec
             <Li title="매번 묻기" sub="기록하기 전에 매번" selected={mode === 'ask'} onPress={() => onMode('ask')} right={mode === 'ask' ? tick : <View style={{ width: 18 }} />} />
           </Group>
           {error ? (
-            <Txt variant="mSmall" color={tokens.danger} style={{ marginTop: 6, marginHorizontal: 6 }} accessibilityLiveRegion="polite">
+            <Txt variant="mSmall" color={tokens.danger} style={{ marginTop: 4, marginHorizontal: 8 }} accessibilityLiveRegion="polite">
               바꾸지 못했어요. 한 번 더 해 볼까요?
             </Txt>
           ) : null}

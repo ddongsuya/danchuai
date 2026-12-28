@@ -90,9 +90,9 @@ export function SentView({ role, items, error, onRetry }: { role: AgentRole; ite
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: tokens.bg },
-  content: { paddingHorizontal: space.xl, paddingTop: u(6), paddingBottom: space.xl, gap: space.md },
+  content: { paddingHorizontal: space.xl, paddingTop: u(4), paddingBottom: space.xl, gap: space.md },
   card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(60), paddingVertical: u(10) },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: u(60), paddingVertical: u(8) },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   line: { borderTopWidth: 1, borderTopColor: tokens.border },
 });

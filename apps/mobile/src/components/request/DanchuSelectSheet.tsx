@@ -192,21 +192,21 @@ function Fact({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  scrim: { flex: 1, backgroundColor: 'rgba(30, 31, 34, 0.32)' },
+  scrim: { flex: 1, backgroundColor: 'rgba(31,31,31, 0.32)' },
   sheet: {
     backgroundColor: tokens.surface,
     borderTopLeftRadius: radius.approval,
     borderTopRightRadius: radius.approval,
     paddingTop: space.xxl,
     paddingHorizontal: space.xl,
-    paddingBottom: u(34),
+    paddingBottom: u(32),
   },
   q: { fontSize: u(22), lineHeight: u(30), marginBottom: space.md },
   option: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: u(64),
-    paddingVertical: u(10),
+    paddingVertical: u(8),
     borderTopWidth: 1,
     borderTopColor: tokens.border,
     gap: space.md,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   pill: {
     height: u(36),
-    paddingHorizontal: u(14),
+    paddingHorizontal: u(16),
     borderRadius: radius.pill,
     backgroundColor: tokens.sunken,
     justifyContent: 'center',

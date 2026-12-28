@@ -316,11 +316,11 @@ function ResultSheet({ no, visible, onClose, onDone }: { no: string; visible: bo
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(14), gap: u(8) },
+  card: { backgroundColor: tokens.surface, borderRadius: radius.card, borderWidth: 1, borderColor: tokens.border, paddingHorizontal: space.lg, paddingVertical: u(12), gap: u(8) },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: u(5), gap: space.md },
+  row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: u(4), gap: space.md },
   k: { width: u(88) },
-  note: { flexDirection: 'row', alignItems: 'center', gap: u(6) },
+  note: { flexDirection: 'row', alignItems: 'center', gap: u(4) },
   actions: { gap: u(2), marginTop: u(4) },
   option: { flexDirection: 'row', alignItems: 'center', minHeight: u(52), borderTopWidth: 1, borderTopColor: tokens.border },
 });

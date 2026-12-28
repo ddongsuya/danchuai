@@ -117,16 +117,16 @@ const shadow = { shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shad
 
 const styles = StyleSheet.create({
   // .hd: top 14, 좌우 14, 높이 92. 그 아래 내용은 위에서 118(대화)·120(쪽)부터
-  wrap: { paddingTop: 14, paddingHorizontal: 14, height: 106 },
+  wrap: { paddingTop: 12, paddingHorizontal: 16, height: 106 },
   hd: { height: 92 },
   left: { position: 'absolute', left: 0, top: 6 },
   right: { position: 'absolute', right: 0, top: 6 },
   agent: { position: 'absolute', left: 60, right: 60, top: 0, alignItems: 'center' },
-  face: { marginTop: -5, marginBottom: -4 },
+  face: { marginTop: -4, marginBottom: -4 },
   // .nm: 위로 6 겹침, 흰 알약, 가로 10, 글 12 굵게, 줄 1.35
-  tag: { marginTop: -6, backgroundColor: tokens.surface, borderRadius: 20, paddingVertical: 1, paddingHorizontal: 10, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  tag: { marginTop: -4, backgroundColor: tokens.surface, borderRadius: 20, paddingVertical: 1, paddingHorizontal: 12, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   name: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16.2, color: tokens.text, textAlign: 'center' },
-  status: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
+  status: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   statusText: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 15.5 },
   circle: { width: 42, height: 42, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', ...shadow },
   pill: { height: 42, paddingHorizontal: 16, borderRadius: 999, backgroundColor: tokens.surface, alignItems: 'center', justifyContent: 'center', ...shadow },
